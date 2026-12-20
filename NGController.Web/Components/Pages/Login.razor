@@ -1,0 +1,38 @@
+@page "/login"
+@inject NGController.Web.Auth.AdminLoginService LoginService
+@inject NavigationManager Nav
+
+<PageTitle>Login - Nexus Controller</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-16">
+    <MudPaper Class="pa-6" Elevation="3">
+        <MudText Typo="Typo.h5" Class="mb-4">Admin login</MudText>
+
+        @if (!LoginService.IsConfigured)
+        {
+            <MudAlert Severity="Severity.Warning" Class="mb-4">No admin password is set yet. <a href="/setup">Run first-time setup</a>.</MudAlert>
+        }
+
+        @if (Failed)
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-4">Incorrect password.</MudAlert>
+        }
+
+        @* Plain HTML form: the cookie must be set by a non-interactive POST *@
+        <form method="post" action="/account/login">
+            <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+            <MudTextField T="string" Label="Password" InputType="InputType.Password" Name="password" Required="true" Variant="Variant.Outlined" />
+            <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Class="mt-4">Sign in</MudButton>
+        </form>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    [SupplyParameterFromQuery(Name = "failed")]
+    public int? FailedFlag { get; set; }
+
+    [SupplyParameterFromQuery(Name = "returnUrl")]
+    public string ReturnUrl { get; set; } = "/";
+
+    private bool Failed => FailedFlag == 1;
+}

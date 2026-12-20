@@ -1,0 +1,13 @@
+@using NGController.Web.Services
+
+@foreach (var issue in Issues)
+{
+    <MudAlert Severity="@(issue.Severity == ConfigIssueSeverity.Error ? Severity.Error : Severity.Warning)" Dense="true" Class="mb-2">
+        @(string.IsNullOrEmpty(issue.Field) ? issue.Message : $"{issue.Field}: {issue.Message}")
+    </MudAlert>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public IReadOnlyList<ConfigIssue> Issues { get; set; } = Array.Empty<ConfigIssue>();
+}

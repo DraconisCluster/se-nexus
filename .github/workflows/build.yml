@@ -1,0 +1,238 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: Build configuration
+        type: choice
+        options: [Release, Debug]
+        default: Release
+      force_torch:
+        description: Re-download Torch even if it is up to date
+        type: boolean
+        default: false
+      publish:
+        description: Publish (Release on master only) - upload plugin to torchapi.com and controller to the release server
+        type: boolean
+        default: false
+      validate_dedicated_server:
+        description: Run SteamCMD validate on the dedicated server (slow; repairs a broken install)
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Persistent on the self-hosted VM so Torch and the dedicated server (~several GB) are not downloaded every run.
+  TORCH_DIR: C:\ci\torch
+  CONFIGURATION: ${{ inputs.configuration || (github.event_name == 'pull_request' && 'Debug' || 'Release') }}
+
+jobs:
+  build:
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: powershell
+
+    steps:
+      # Junctions from a previous run point into the Torch install; drop them before checkout cleans the workspace.
+      - name: Remove old setup junctions
+        run: |
+          if (Test-Path "$env:GITHUB_WORKSPACE\.github\scripts\Remove-Junctions.ps1") {
+            & "$env:GITHUB_WORKSPACE\.github\scripts\Remove-Junctions.ps1" -RepoRoot $env:GITHUB_WORKSPACE
+          }
+
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - name: Install Torch and dedicated server
+        id: torch
+        run: |
+          $p = @{ TorchDir = $env:TORCH_DIR }
+          if ('${{ inputs.force_torch }}' -eq 'true') { $p.ForceTorch = $true }
+          if ('${{ inputs.validate_dedicated_server }}' -eq 'true') { $p.ValidateDedicatedServer = $true }
+          & .github\scripts\Install-Torch.ps1 @p
+
+      - name: Run setup
+        shell: cmd
+        run: call "Setup (run before opening solution).bat" "%TORCH_DIR%"
+
+      - name: Locate MSBuild
+        id: msbuild
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $msbuild = & $vswhere -latest -prerelease -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          if (-not $msbuild) { throw 'MSBuild not found. Install Visual Studio or Build Tools with the .NET desktop and ASP.NET workloads.' }
+          "path=$msbuild" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "MSBuild: $msbuild"
+
+      - name: Build solution
+        run: |
+          & '${{ steps.msbuild.outputs.path }}' NexusGlobal.sln `
+            -restore -p:RestorePackagesConfig=true `
+            "-p:Configuration=$env:CONFIGURATION" "-p:Platform=Any CPU" `
+            -m -nologo -v:m
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package release zips
+        id: package
+        if: env.CONFIGURATION == 'Release'
+        run: '& .github\scripts\Package-Release.ps1 -RepoRoot $env:GITHUB_WORKSPACE'
+
+      - name: Upload release zips
+        if: env.CONFIGURATION == 'Release'
+        uses: actions/upload-artifact@v5
+        with:
+          name: release-zips
+          path: NexusRelease/Zipped/*.zip
+          if-no-files-found: error
+
+      - name: Upload debug output
+        if: env.CONFIGURATION != 'Release'
+        uses: actions/upload-artifact@v5
+        with:
+          name: debug-output
+          path: |
+            NGPlugin/bin/Debug/
+            NGController/bin/Debug/
+          if-no-files-found: warn
+
+      - name: Remove setup junctions
+        if: always()
+        run: '& .github\scripts\Remove-Junctions.ps1 -RepoRoot $env:GITHUB_WORKSPACE'
+
+    outputs:
+      plugin_zip: ${{ steps.package.outputs.plugin_zip }}
+      controller_zip: ${{ steps.package.outputs.controller_zip }}
+      plugin_version: ${{ steps.package.outputs.plugin_version }}
+      controller_version: ${{ steps.package.outputs.controller_version }}
+      plugin_size: ${{ steps.package.outputs.plugin_size }}
+      controller_size: ${{ steps.package.outputs.controller_size }}
+      torch_version: ${{ steps.torch.outputs.torch_version }}
+      game_build: ${{ steps.torch.outputs.game_build }}
+
+  # Only on a manual run of master with "publish" ticked. Secrets live in the "release" environment,
+  # so build runs (including pull requests) never see them.
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/master' && needs.build.outputs.plugin_zip != ''
+    runs-on: [self-hosted, windows]
+    environment: release
+    timeout-minutes: 20
+    permissions:
+      contents: write # push the release tag
+    defaults:
+      run:
+        shell: powershell
+
+    outputs:
+      plugin_status: ${{ steps.publish.outputs.plugin_status }}
+      controller_status: ${{ steps.publish.outputs.controller_status }}
+      message: ${{ steps.publish.outputs.message }}
+      prev_tag: ${{ steps.tag.outputs.prev_tag }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # tags and history, for the release tag and changelog
+          sparse-checkout: .github/scripts
+
+      - name: Download release zips
+        uses: actions/download-artifact@v5
+        with:
+          name: release-zips
+          path: zips
+
+      - name: Publish
+        id: publish
+        env:
+          TORCH_API_USERNAME: ${{ vars.TORCH_API_USERNAME }}
+          TORCH_API_SECRET: ${{ secrets.TORCH_API_SECRET }}
+          NEXUS_SSH_HOST: ${{ vars.NEXUS_SSH_HOST }}
+          NEXUS_SSH_USER: ${{ vars.NEXUS_SSH_USER }}
+          NEXUS_RELEASE_PATH: ${{ vars.NEXUS_RELEASE_PATH }}
+          NEXUS_SSH_KEY: ${{ secrets.NEXUS_SSH_KEY }}
+          NEXUS_SSH_KEY_FILE: ${{ vars.NEXUS_SSH_KEY_FILE }}
+          NEXUS_SSH_KNOWN_HOSTS: ${{ vars.NEXUS_SSH_KNOWN_HOSTS }}
+          PLUGIN_ZIP: zips/${{ format('NGPlugin_{0}.zip', needs.build.outputs.plugin_version) }}
+          CONTROLLER_ZIP: zips/${{ format('NexusController-v{0}.zip', needs.build.outputs.controller_version) }}
+        run: |
+          & .github\scripts\Publish-Release.ps1 -PluginZip $env:PLUGIN_ZIP -ControllerZip $env:CONTROLLER_ZIP `
+            -UpdateNote "Automated upload from GitHub Actions ($env:GITHUB_SHA)"
+
+      # Tags each release as release/<plugin>-<controller>. The previous tag is where the next changelog starts.
+      - name: Tag release
+        id: tag
+        if: always() && steps.publish.outcome != 'skipped'
+        env:
+          PLUGIN_VERSION: ${{ needs.build.outputs.plugin_version }}
+          CONTROLLER_VERSION: ${{ needs.build.outputs.controller_version }}
+          PLUGIN_STATUS: ${{ steps.publish.outputs.plugin_status }}
+          CONTROLLER_STATUS: ${{ steps.publish.outputs.controller_status }}
+        run: |
+          $ErrorActionPreference = 'Continue' # git writes progress to stderr
+          $new = "release/$env:PLUGIN_VERSION-$env:CONTROLLER_VERSION"
+          $prev = git describe --tags --abbrev=0 --match 'release/*' --exclude $new HEAD 2>$null
+          "prev_tag=$prev" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Previous release tag: $(if ($prev) { $prev } else { 'none' })"
+          if ($env:PLUGIN_STATUS -ne 'uploaded' -and $env:CONTROLLER_STATUS -ne 'uploaded') { Write-Host 'Nothing uploaded, no tag.'; exit 0 }
+          if (git tag -l $new) { Write-Host "Tag $new already exists."; exit 0 }
+          git tag $new $env:GITHUB_SHA
+          git push --quiet origin "refs/tags/$new" 2>$null
+          if ($LASTEXITCODE -ne 0) { Write-Host "::warning::Could not push tag $new"; exit 0 }
+          Write-Host "Tagged $new"
+
+  # Posts to Discord: releases and failures always, passing builds when the NOTIFY_BUILDS variable is "true".
+  notify:
+    needs: [build, publish]
+    if: always() && github.event_name != 'pull_request'
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # look up which job and step failed
+    defaults:
+      run:
+        shell: powershell
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # commit history for the changelog
+          sparse-checkout: .github/scripts
+
+      - name: Post to Discord
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          NOTIFY_BUILDS: ${{ vars.NOTIFY_BUILDS }}
+          DISCORD_USERNAME: ${{ vars.DISCORD_USERNAME }}
+          DISCORD_AVATAR_URL: ${{ vars.DISCORD_AVATAR_URL }}
+          GITHUB_TOKEN: ${{ github.token }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+          CONFIGURATION: ${{ env.CONFIGURATION }}
+          PLUGIN_VERSION: ${{ needs.build.outputs.plugin_version }}
+          CONTROLLER_VERSION: ${{ needs.build.outputs.controller_version }}
+          PLUGIN_SIZE: ${{ needs.build.outputs.plugin_size }}
+          CONTROLLER_SIZE: ${{ needs.build.outputs.controller_size }}
+          TORCH_VERSION: ${{ needs.build.outputs.torch_version }}
+          GAME_BUILD: ${{ needs.build.outputs.game_build }}
+          PLUGIN_STATUS: ${{ needs.publish.outputs.plugin_status }}
+          CONTROLLER_STATUS: ${{ needs.publish.outputs.controller_status }}
+          PUBLISH_MESSAGE: ${{ needs.publish.outputs.message }}
+          PREV_TAG: ${{ needs.publish.outputs.prev_tag }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: '& .github\scripts\Send-DiscordNotification.ps1'

@@ -1,0 +1,90 @@
+@page "/configs"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@using NGController.Web.Components.Forms
+@using NGController.Web.Configs
+@using NGController.Web.Services
+@inject IControllerConfigService ConfigService
+@inject ISnackbar Snackbar
+
+<PageTitle>Configs - Nexus Controller</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-2">Configs</MudText>
+<MudText Typo="Typo.body2" Class="mb-4">Edit values, then save. Changes are checked before anything is written to disk. Reset discards unsaved edits.</MudText>
+
+<MudTabs Elevation="1" Rounded="true" PanelClass="pa-4">
+    <MudTabPanel Text="Controller">
+        <IssueList Issues="mainIssues" />
+        <ConfigForm Model="mainDraft" />
+        <div class="d-flex gap-2 mt-6">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveMain">Save controller configs</MudButton>
+            <MudButton Variant="Variant.Outlined" OnClick="ResetMain">Reset</MudButton>
+        </div>
+    </MudTabPanel>
+
+    <MudTabPanel Text="Discord">
+        <IssueList Issues="discordIssues" />
+        <ConfigForm Model="discordDraft" />
+        <div class="d-flex gap-2 mt-6">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveDiscord">Save Discord configs</MudButton>
+            <MudButton Variant="Variant.Outlined" OnClick="ResetDiscord">Reset</MudButton>
+        </div>
+    </MudTabPanel>
+</MudTabs>
+
+@code {
+    private BaseConfig mainDraft;
+    private BaseDiscordConfig discordDraft;
+    private IReadOnlyList<ConfigIssue> mainIssues = Array.Empty<ConfigIssue>();
+    private IReadOnlyList<ConfigIssue> discordIssues = Array.Empty<ConfigIssue>();
+
+    protected override void OnInitialized()
+    {
+        ResetMain();
+        ResetDiscord();
+    }
+
+    private void ResetMain()
+    {
+        mainDraft = ConfigService.CloneMainConfigs();
+        mainIssues = Array.Empty<ConfigIssue>();
+    }
+
+    private void ResetDiscord()
+    {
+        discordDraft = ConfigService.CloneDiscordConfigs();
+        discordIssues = Array.Empty<ConfigIssue>();
+    }
+
+    private void SaveMain()
+    {
+        var result = ConfigService.SaveMainConfigs(mainDraft);
+        mainIssues = result.Issues;
+
+        if (result.Saved)
+        {
+            mainDraft = ConfigService.CloneMainConfigs();
+            Snackbar.Add("Controller configs saved.", Severity.Success);
+        }
+        else
+        {
+            Snackbar.Add("Not saved. Fix the errors shown.", Severity.Error);
+        }
+    }
+
+    private void SaveDiscord()
+    {
+        var result = ConfigService.SaveDiscordConfigs(discordDraft);
+        discordIssues = result.Issues;
+
+        if (result.Saved)
+        {
+            discordDraft = ConfigService.CloneDiscordConfigs();
+            Snackbar.Add("Discord configs saved.", Severity.Success);
+        }
+        else
+        {
+            Snackbar.Add("Not saved. Fix the errors shown.", Severity.Error);
+        }
+    }
+}

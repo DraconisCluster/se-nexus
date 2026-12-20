@@ -1,0 +1,28 @@
+﻿<ui:FluentWindow x:Class="NGController.Views.Windows.LoadingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NGController.Views.Windows"
+        mc:Ignorable="d"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+        ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        ResizeMode="NoResize"
+        MinHeight="0"
+        MinWidth="0"
+        WindowStyle="ToolWindow"
+        WindowStartupLocation="CenterScreen"
+        Title="LoadingWindow" Height="250" Width="250">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        
+        <ui:ProgressRing Grid.Row="0" IsIndeterminate="True" Height="100" Width="100" Margin="6"/>
+        <TextBlock x:Name="LoadingText" Grid.Row="1" Text="Loading..." TextAlignment="Center" VerticalAlignment="Top" Margin="6"/>
+
+    </Grid>
+</ui:FluentWindow>

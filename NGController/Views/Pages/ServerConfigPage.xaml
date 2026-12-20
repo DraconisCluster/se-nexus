@@ -1,0 +1,777 @@
+﻿<Page x:Class="NGController.Views.Pages.ServerConfigPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:NGController.Views.Pages"
+      xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+      xmlns:converters="clr-namespace:NGController.Views.Converters"
+      mc:Ignorable="d" 
+      d:DataContext="{d:DesignInstance local:ServerConfigPage, IsDesignTimeCreatable=False}"
+      d:DesignHeight="450" d:DesignWidth="1000"
+      ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+      ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+      ScrollViewer.CanContentScroll="False"
+      Title="ServerConfigPage">
+
+
+    <Page.Resources>
+        <CollectionViewSource x:Key="ServerSource" Source="{Binding ViewModel.Config.ConfiguredServers}" />
+     
+        <converters:SubtractConverter x:Key="SubtractConverter"/>
+
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <ui:Button Grid.Column="0" Grid.Row="0" Content="Add New Group" Margin="3" HorizontalAlignment="Stretch" Command="{Binding ViewModel.AddConfigGroupCommand}"/>
+
+        <ui:ListView x:Name="GroupBox" Grid.Column="0" Grid.Row="1" Margin="3" ItemsSource="{Binding ViewModel.Config.ConfiguredSettings}" SelectionChanged="ListBox_SelectionChanged" KeyDown="GroupBox_KeyDown" d:ItemsSource="{d:SampleData ItemCount=5}" SelectedItem="{Binding ViewModel.SelectedConfigGroup}">
+            <ui:ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Duplicate" Click="ConfigGroupDuplicateMenuItem_Click"/>
+                    <MenuItem Header="Delete" Click="ConfigGroupDeleteMenuItem_Click"/>
+                </ContextMenu>
+            </ui:ListView.ContextMenu>
+            
+            
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="8,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="1" Margin="6" FontSize="14" FontWeight="Medium" Text="{Binding GroupName, Mode=OneWay}"/>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ui:ListView>
+
+        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="3" Grid.Row="0" Grid.Column="1" Grid.RowSpan="100">
+            <Separator/>
+        </StackPanel>
+
+        <TabControl x:Name="SelectedGroupConfigControl" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" Margin="3" SelectionChanged="SelectedGroupConfigControl_SelectionChanged">
+
+
+
+            <TabItem>
+                <HeaderedContentControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,3,0" Symbol="Games20" FontSize="32" />
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Instance Configs" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Game &amp; Instance Configs" />
+                        </StackPanel>
+                    </StackPanel>
+                </HeaderedContentControl.Header>
+
+                <Grid AllowDrop="True" Drop="Grid_Drop">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="1.5*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+
+                    <Grid Grid.Column="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+
+
+
+
+                        <Grid Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Margin="3" VerticalAlignment="Center">GroupName</TextBlock>
+                            <TextBox Grid.Row="0" Grid.Column="1" Margin="3" Text="{Binding ViewModel.SelectedConfigGroup.GroupName}"/>
+
+
+                            <Separator Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="3"/>
+
+                            <Grid  Grid.Row="2" Grid.ColumnSpan="2" Margin="3" HorizontalAlignment="Stretch">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+
+
+
+                                <StackPanel Orientation="Vertical" Grid.Column="0">
+                                    <ui:ToggleSwitch HorizontalAlignment="Center" IsChecked="{Binding ViewModel.SelectedConfigGroup.AutoStart}" />
+                                    <TextBlock HorizontalAlignment="Center" Text="Auto Start" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="0,6,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Column="1">
+                                    <ui:ToggleSwitch HorizontalAlignment="Center" IsChecked="{Binding ViewModel.SelectedConfigGroup.RestartOnCrash}" />
+                                    <TextBlock HorizontalAlignment="Center" Text="Restart on Crash" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="0,6,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Column="2">
+                                    <ui:ToggleSwitch HorizontalAlignment="Center" IsChecked="{Binding ViewModel.SelectedConfigGroup.EnableWhitelist}" />
+                                    <TextBlock HorizontalAlignment="Center" Text="Enable Whitelist" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="0,6,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Orientation="Vertical" Grid.Column="3">
+                                    <ui:ToggleSwitch HorizontalAlignment="Center" IsChecked="{Binding ViewModel.SelectedConfigGroup.GetAutoUpdates}" />
+                                    <TextBlock HorizontalAlignment="Center" Text="Get Auto Updates" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="0,6,0,0" ToolTip="Auto updates torch and plugins"/>
+                                </StackPanel>
+
+                            </Grid>
+
+
+
+                            <TextBlock Grid.Row="4" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="3">Server Description</TextBlock>
+                            <TextBox AcceptsReturn="True" Grid.Row="4" Grid.Column="1" VerticalAlignment="Stretch" Margin="3" Text="{Binding ViewModel.SelectedConfigGroup.ServerDescription}"/>
+
+                            <Separator Grid.Row="5" Grid.ColumnSpan="2"  />
+
+
+
+                            <TextBlock Grid.Row="6" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="3">Motd Title</TextBlock>
+                            <TextBox AcceptsReturn="True" Grid.Row="6" Grid.Column="1" VerticalAlignment="Stretch" Margin="3" Text="{Binding ViewModel.SelectedConfigGroup.MotdTitle}"/>
+
+                            <TextBlock Grid.Row="7" VerticalAlignment="Center" TextWrapping="WrapWithOverflow" TextAlignment="Center" Margin="3">Server Motd</TextBlock>
+                            <TextBox AcceptsReturn="True" Grid.Row="7" Grid.Column="1" VerticalAlignment="Stretch" Margin="3" Text="{Binding ViewModel.SelectedConfigGroup.Motd}"/>
+
+
+                        </Grid>
+
+
+
+                    </Grid>
+
+
+
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="3">
+                        <Separator HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+
+                    <Grid Grid.Column="2">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <ui:AutoSuggestBox Grid.Row="0" Margin="3" PlaceholderText="Search Game Configs" OriginalItemsSource="{Binding ViewModel.GameSettingBoxSuggestions}" TextChanged="AutoSuggestBox_TextChanged">
+
+                        </ui:AutoSuggestBox>
+
+
+
+
+
+
+                        <ScrollViewer Grid.Column="1" Grid.Row="1" Margin="3" VerticalScrollBarVisibility="Visible" VerticalAlignment="Top" BorderBrush="Black">
+                            <Grid Grid.Column="3" Grid.Row="0" Margin="-3,0,12,0" ScrollViewer.CanContentScroll="False">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!--  Game Players   -->
+                                <ui:CardExpander x:Name="PlayersExpander" Margin="3" Icon="{ui:SymbolIcon Accessibility20}" Grid.Row="0">
+                                    <ui:CardExpander.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="Players" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Game Players" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </ui:CardExpander.Header>
+                                    <Grid x:Name="PlayersGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+                                <!--  Game Multipliers   -->
+                                <ui:CardExpander x:Name="MultipliersExpander" Margin="3" Icon="{ui:SymbolIcon AddSquare20}" Grid.Row="1">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="Multipliers" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Base Game Multipliers" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="MultipliersGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+                                <!--  Game Enviroment   -->
+                                <ui:CardExpander x:Name="EnviromentExpander" Margin="3" Icon="{ui:SymbolIcon EarthLeaf20}" Grid.Row="2">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="Environment" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Enviroment &amp; Hosility" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="EnvironmentGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+                                <!--  Game Block Limits   -->
+                                <ui:CardExpander x:Name="BlockLimitsExpander" Margin="3" Icon="{ui:SymbolIcon BoxDismiss20}" Grid.Row="3">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="BlockLimits" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Game PCU/Blocks limits" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="BlockLimitsGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+
+                                <!--  Game NPCs   -->
+                                <ui:CardExpander x:Name="NPCExpander" Margin="3" Icon="{ui:SymbolIcon BrainCircuit20}" Grid.Row="4">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="NPC's" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Game AI/Ships/NPCs" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="NPCGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+
+                                <!--  Game Trash Removal   -->
+                                <ui:CardExpander x:Name="TrashRemovalExpander" Margin="3" Icon="{ui:SymbolIcon Delete20}" Grid.Row="5">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="Trash Removal" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Cleanup &amp; Auto Removal" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="TrashRemovalGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+                                <!--  Game Misc   -->
+                                <ui:CardExpander x:Name="MiscExpander" Margin="3" Icon="{ui:SymbolIcon TaskListSquareSettings20}" Grid.Row="6">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="Misc" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Miscellaneous Configs" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="MiscGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
+
+
+                            </Grid>
+                        </ScrollViewer>
+
+
+
+                    </Grid>
+
+
+
+
+                </Grid>
+            </TabItem>
+
+            <TabItem>
+                <HeaderedContentControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,3,0" Symbol="TextNumberListLtr20" FontSize="32" />
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Mod List" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Define Server Modlist" />
+                        </StackPanel>
+                    </StackPanel>
+                </HeaderedContentControl.Header>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="2.5*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+
+
+
+                    <ui:TextBox x:Name="SteamURLIDBox" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="1" Margin="3" PlaceholderText="Mod ID# or URL"/>
+                    <Button Grid.Row="0" Grid.Column="2" Margin="3" Click="ModList_AddClick">Add</Button>
+                    <Button Grid.Row="0" Grid.Column="3" Margin="3" Click="ModList_BulkEditClick">Bulk</Button>
+
+                    <StackPanel Orientation="Horizontal" Grid.Row="0" Grid.Column="4" Margin="3" HorizontalAlignment="Right">
+                        <Button x:Name="ModList_MoveUpButton" Margin="3,0" Padding="8,4" Command="{Binding ViewModel.MoveModUpCommand}" ToolTip="Move selected mod up">
+                            <ui:SymbolIcon Symbol="ArrowUp20"/>
+                        </Button>
+                        <Button x:Name="ModList_MoveDownButton" Margin="3,0" Padding="8,4" Command="{Binding ViewModel.MoveModDownCommand}" ToolTip="Move selected mod down">
+                            <ui:SymbolIcon Symbol="ArrowDown20"/>
+                        </Button>
+                    </StackPanel>
+
+                    <ui:DataGrid x:Name="ModListGrid" Grid.Row="1" AutoGenerateColumns="False" ItemsSource="{Binding ViewModel.SelectedConfigGroup.ConfiguredMods, UpdateSourceTrigger=PropertyChanged}" Grid.Column="0" Grid.ColumnSpan="4" Margin="3" CanUserAddRows = "False" SelectionMode="Single" SelectedCellsChanged="DataGrid_SelectedCellsChanged" KeyDown="ModList_KeyDown">
+
+                        <ui:DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Delete" Click="ModListDeleteMenuItem_Click"/>
+                            </ContextMenu>
+                        </ui:DataGrid.ContextMenu>
+                        
+                        <DataGrid.RowValidationErrorTemplate>
+                            <ControlTemplate>
+                                <TextBlock Text=""></TextBlock>
+                            </ControlTemplate>
+                        </DataGrid.RowValidationErrorTemplate>
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="*" Header="Mod Name" Binding="{Binding Path=modName}" IsReadOnly="True"/>
+                            <DataGridTextColumn Width="100" Header="ModID" Binding="{Binding Path=modID}" IsReadOnly="True" />
+
+
+                        </DataGrid.Columns>
+
+                    </ui:DataGrid>
+
+                    <Grid  Grid.Row="0" Grid.RowSpan="3" Grid.Column="4" Margin="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+
+                        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0">
+                            <Label Margin="3" FontSize="18" VerticalAlignment="Center">
+                                <Bold>Name:</Bold>
+                            </Label>
+                            <Label Margin="3" Content="{Binding ViewModel.WorkshopItemName, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}" FontSize="18" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+
+                        <Image Grid.Row="1" x:Name="WorkshopBitImage" Width="268" Height="151" Margin="3"/>
+
+
+                        <RichTextBox  Grid.Row="2" Grid.RowSpan="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="3">
+                            <FlowDocument x:Name="WorkshopDescriptionFlow" FontFamily="Segoe UI" FontSize="10">
+
+                            </FlowDocument>
+                        </RichTextBox>
+
+
+                        <Grid Grid.Row="1" Grid.Column="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+
+
+                            <Label Grid.Column="0" Grid.Row="1" Margin="3">Author:</Label>
+                            <Label  Grid.Column="1" Grid.Row="1" Margin="3" Content="{Binding ViewModel.WorkshopItemAuthor, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+
+                            <Label Grid.Column="0" Grid.Row="2" Margin="3">Type:</Label>
+                            <Label  Grid.Column="1" Grid.Row="2" Margin="3" Content="{Binding ViewModel.WorkshopItemType, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <Label Grid.Column="0" Grid.Row="3" Margin="3">FileSize:</Label>
+                            <Label  Grid.Column="1" Grid.Row="3" Margin="3" Content="{Binding ViewModel.WorkshopItemFileSize, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <Label Grid.Column="0" Grid.Row="4" Margin="3">Posted:</Label>
+                            <Label  Grid.Column="1" Grid.Row="4" Margin="3" Content="{Binding ViewModel.WorkshopItemPublishDate, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <Label Grid.Column="0" Grid.Row="5" Margin="3">Updated:</Label>
+                            <Label  Grid.Column="1" Grid.Row="5" Margin="3" Content="{Binding ViewModel.WorkshopItemUpdatedDate, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+
+                        </Grid>
+
+                    </Grid>
+
+
+
+
+
+
+                </Grid>
+            </TabItem>
+
+
+            <TabItem x:Name="TorchPlugins">
+                <HeaderedContentControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,3,0" Symbol="UsbPlug20" FontSize="32" />
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Torch Plugins" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Select Torch Plugins" />
+                        </StackPanel>
+                    </StackPanel>
+                </HeaderedContentControl.Header>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Grid.Column="0" Margin="0,3,24,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Label VerticalAlignment="Center" FontSize="16" Margin="3">Torch Plugins:</Label>
+
+                        <ui:TextBox x:Name="SearchPluginsTextBox" Grid.Column="1" HorizontalAlignment="Stretch" PlaceholderText="Search Torch Plugins..." TextChanged="TextBox_TextChanged" />
+                    </Grid>
+                    
+
+
+                    <ui:ListView x:Name="PluginListView" Grid.Row="1" Grid.RowSpan="1" Margin="3,3,8,3" ItemsSource="{Binding ViewModel.FilteredTorchPlugins}" d:ItemsSource="{d:SampleData ItemCount=5}">
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="Brush">
+                                <Border CornerRadius="4" Background="{DynamicResource ControlFillColorDefaultBrush}" HorizontalAlignment="Stretch" Margin="0,0,12,0">
+
+                                    <Grid Grid.Column="0" Margin="6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border BorderBrush="{DynamicResource AccentTextFillColorSecondaryBrush}" BorderThickness="2" CornerRadius="6" Panel.ZIndex="1">
+                                            <ui:Image Height="50" Width="50" Source="{Binding Img}" CornerRadius="6" />
+                                        </Border>
+
+                                        <Grid Margin="12,0,0,0" Grid.Column="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+
+
+                                            <TextBlock Text="{Binding Name}" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontWeight="Bold" MaxWidth="270" TextWrapping="WrapWithOverflow" VerticalAlignment="Center" HorizontalAlignment="Left" FontSize="14"/>
+                                            <StackPanel Orientation="Horizontal" Grid.Row="1">
+                                                <TextBlock Text="By: " FontStyle="Italic"/>
+                                                <TextBlock Text="{Binding Author}" TextWrapping="WrapWithOverflow" DockPanel.Dock="Left"/>
+                                            </StackPanel>
+                                        </Grid>
+
+                                        
+
+
+                                        <StackPanel Orientation="Vertical" Grid.Column="2" Grid.Row="1" HorizontalAlignment="Left">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding LatestVersion}" VerticalAlignment="Top"/>
+                                            </StackPanel>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <ui:SymbolIcon Symbol="ArrowDownload20" VerticalAlignment="Top"  />
+                                                <TextBlock Text="{Binding Downloads}" VerticalAlignment="Top"/>
+                                            </StackPanel>
+                                        </StackPanel>
+                                            
+                                       
+
+
+                                    </Grid>
+
+
+
+
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ui:ListView>
+
+
+                    <Button Grid.Row="2" Margin="3" HorizontalAlignment="Stretch" Command="{Binding ViewModel.AddTorchPluginsCommand}" CommandParameter="{Binding SelectedItems, ElementName=PluginListView}">Add Selected Plugins</Button>
+
+
+
+
+
+                    <Label Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" FontSize="16" Margin="3">Registered Plugins in Group:</Label>
+                    <ListBox x:Name="PluginListBox" Grid.Row="1" Grid.Column="1" Margin="3" ItemsSource="{Binding ViewModel.SelectedConfigGroup.SelectedTorchPlugins, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="PluginName" KeyDown="ListBox_KeyDown" SelectedItem="{Binding ViewModel.SelectedTorchPlugin}">
+                        <ListBox.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Delete" Click="PluginListDeleteMenuItem_Click"/>
+                            </ContextMenu>
+                        </ListBox.ContextMenu>
+                    </ListBox>
+
+
+
+
+
+
+
+
+
+                </Grid>
+
+            </TabItem>
+
+
+            <TabItem>
+                <HeaderedContentControl.Header>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Margin="0,0,3,0" Symbol="BookGlobe20" FontSize="32" />
+                        <StackPanel Orientation="Vertical">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Nexus Server Configs" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Extended Server Settings" />
+                        </StackPanel>
+                    </StackPanel>
+                </HeaderedContentControl.Header>
+
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}" HorizontalAlignment="Stretch" Margin="3">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Stretch">
+
+
+
+
+
+
+   
+
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}" HorizontalAlignment="Stretch" Margin="3">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <CheckBox Grid.Row="0" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.AllowInboundNPCs}">
+                                Allow Inbound NPCs
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="1" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.AllowOutboundNPCs}">
+                                Allow Outbound NPCs
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="2" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.ChatSyncEnabled}">
+                                Enable Chat Sync
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="3" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.RespawnSyncEnabled}">
+                                Enable CrossServer Respawn Sync
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="4" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.RespawnShare}">
+                                Enable Sharing Respawn Bays (CustomData)
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="5" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.JumpWithSuits}">
+                                Enable JumpDrive With Suits/Characters
+                            </CheckBox>
+
+                            <CheckBox Grid.Row="6" Grid.Column="0" Margin="6,3,3,3" HorizontalAlignment="Left" IsChecked="{Binding ViewModel.SelectedConfigGroup.UseServerAbbreviations}">
+                                Use Chat Server Abbreviations
+                            </CheckBox>
+
+                            <TextBox Grid.Row="8" Grid.Column="0" Margin="3" Text="{Binding ViewModel.SelectedConfigGroup.ClientBorderRaycastDistance}"/>
+                            <TextBlock Grid.Row="7" Grid.Column="0" Margin="6,3,3,3" TextAlignment="Left" VerticalAlignment="Center">
+                                Client Raycast distance (meters) : 
+                            </TextBlock>
+
+
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}" HorizontalAlignment="Stretch" Margin="3">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                        </Grid>
+                    </Border>
+
+
+
+
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+
+
+
+
+
+    </Grid>
+</Page>

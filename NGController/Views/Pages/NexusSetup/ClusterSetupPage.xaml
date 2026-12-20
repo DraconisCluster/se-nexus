@@ -1,0 +1,104 @@
+﻿<Page x:Class="NGController.Views.Pages.NexusSetup.ClusterSetupPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NGController.Views.Pages.NexusSetup"
+        xmlns:converters="clr-namespace:NGController.Views.Converters"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        d:DataContext="{d:DesignInstance local:ClusterSetupPage, IsDesignTimeCreatable=False}"
+        ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+        ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        mc:Ignorable="d"
+        d:DesignHeight="450"
+        d:DesignWidth="800"
+        Title="ClusterSetupPage">
+
+    <Page.Resources>
+        <CollectionViewSource x:Key="ServerSource" Source="{Binding ViewModel.Config.ConfiguredServers}" />
+
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converters:BooleanToVisibilityReversedConverter x:Key="BooleanToVisibilityReversedConverter" />
+        <converters:BooleanNegationConverter x:Key="BooleanNegationConverter" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ui:DataGrid x:Name="ClusterConfigGrid" Grid.Row="0" Margin="3" ItemsSource="{Binding ViewModel.Config.ConfiguredClusters, UpdateSourceTrigger=Explicit}" AutoGenerateColumns="False" CanUserResizeColumns="True" CanUserAddRows = "False" SelectionChanged="ClusterSetup_SelectionChanged">
+            <DataGrid.RowValidationErrorTemplate>
+                <ControlTemplate>
+                    <TextBlock Text=""></TextBlock>
+                </ControlTemplate>
+            </DataGrid.RowValidationErrorTemplate>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Add New Cluster" Click="AddNewCluster_Click"/>
+                    <MenuItem Header="Remove Cluster" Click="DeleteCluster_Click"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                <DataGridTextColumn x:Name="TestError" Width="Auto" Header="ClusterID" Binding="{Binding Path=ClusterID, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=true, NotifyOnValidationError=true}">
+                    <DataGridTextColumn.EditingElementStyle>
+                        <Style TargetType="TextBox">
+                            <Style.Triggers>
+                                <Trigger Property="Validation.HasError" Value="true">
+                                    <Setter Property="ToolTip"
+Value="{Binding RelativeSource={RelativeSource Self},
+                Path=(Validation.Errors)[0].ErrorContent}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.EditingElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Width="150" Header="Cluster Name" Binding="{Binding Path=ClusterName, Mode=TwoWay}"/>
+                <DataGridTextColumn Width="*" Header="Description" Binding="{Binding Path=ClusterDescription, Mode=TwoWay}"/>
+
+
+                <DataGridTemplateColumn Header="Lobby/First Join Server" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox AllowDrop="True" ItemsSource="{Binding servers}" DisplayMemberPath="Name" SelectedValuePath="ServerID" SelectedValue="{Binding Path=LobbyServerID, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="General Sector/Root Sector" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox AllowDrop="True" ItemsSource="{Binding sectors}" DisplayMemberPath="SectorName" SelectedValuePath="SectorID" SelectedValue="{Binding Path=GeneralSector, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Width="100" Header="Total Servers" Binding="{Binding Path=ServerCount}" IsReadOnly="True"/>
+            </DataGrid.Columns>
+        </ui:DataGrid>
+
+
+        <RichTextBox Grid.Row="1" Margin="3" IsReadOnly="True" Focusable="False">
+            <FlowDocument>
+                <Paragraph FontSize="12" FontFamily="Segoe UI">
+                    <Bold>Clusters</Bold> are how you define worlds that will be partitioned among any amount of servers. You can run any amount of clusters in a single controller.
+                    <Bold>All</Bold> clusters defined will share the same sync enviroment and
+                    <Bold>cannot be separated</Bold> .
+                </Paragraph>
+
+                <Paragraph FontSize="12" FontFamily="Segoe UI">
+                    Lobby/First Join server is used to specify where you want new players to connect to and will be displayed in the server browser. This can be any server defined in the servers tab. All other sectored servers directly tied to this cluster will not be displayed.
+                </Paragraph>
+
+                <Paragraph FontSize="12" FontFamily="Segoe UI">
+                    General Sector/Root Sector is the highest encompassing sector defined. It is the sector or server that you are creating other sectors to pull from. This should be thought of as the 'parent' sector with other 'child' sectors inside of it.
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
+    </Grid>
+</Page>

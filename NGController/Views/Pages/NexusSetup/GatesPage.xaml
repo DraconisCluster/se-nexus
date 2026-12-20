@@ -1,0 +1,319 @@
+﻿<Page x:Class="NGController.Views.Pages.NexusSetup.GatesPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NGController.Views.Pages.NexusSetup"
+        xmlns:converters="clr-namespace:NGController.Views.Converters"
+        mc:Ignorable="d"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        d:DataContext="{d:DesignInstance local:SectorSetupPage, IsDesignTimeCreatable=False}"
+        ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+        ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"  
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        d:DesignHeight="450"
+        d:DesignWidth="800"
+        ScrollViewer.CanContentScroll="False"
+        Title="GatesPage">
+
+    <Page.Resources>
+        <CollectionViewSource x:Key="ServerSource" Source="{Binding ViewModel.Config.ConfiguredServers}" />
+        <Style x:Key="Body_Content_DataGrid_Centering"
+    TargetType="{x:Type DataGridCell}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type DataGridCell}">
+                        <Grid Background="{TemplateBinding Background}" Margin="3">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+        <converters:BooleanToVisibilityReversedConverter x:Key="BooleanToVisibilityReversedConverter" />
+        <converters:BooleanNegationConverter x:Key="BooleanNegationConverter" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+
+        <RichTextBox IsReadOnly="True" Focusable="False" Margin="3" Grid.Row="3" Grid.ColumnSpan="10">
+            <FlowDocument>
+
+                <Paragraph FontSize="12" FontFamily="Segoe UI">
+                    <Bold>Nexus Gates</Bold> are portals that allow you to transfer grids and players from one point in a cluster to another (i.e. Wormholes). These gates can be
+                configured either one-way access (from point 1 to point 2) or two-way access. Note that the transfer detection area is a spherical space... Anything inside this sphere will start transfering. Gates work between any server defined in the server setup.
+                </Paragraph>
+            </FlowDocument>
+        </RichTextBox>
+
+
+
+        <Grid Grid.Row="0" Grid.Column="0" Margin="3" HorizontalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Column="0" Grid.Row="1" HorizontalAlignment="Stretch" Margin="3" Click="NewGate_Click">New Gate</Button>
+            <Button Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch" Margin="3" Click="DeleteGate_Click">Delete Selected</Button>
+            <Button Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" HorizontalAlignment="Stretch" Margin="3" Click="UpdateGates_Click">Update All Gates</Button>
+        </Grid>
+
+
+
+
+        <Border Grid.Row="1" Grid.Column="0" BorderBrush="{DynamicResource SystemAccentColorPrimaryBrush}" CornerRadius="4" BorderThickness="1">
+            <ui:ListView x:Name="GateView" SelectionMode="Single" SelectedIndex="0" ItemsSource="{Binding ViewModel.Config.ConfiguredGates, Mode=OneWay}" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Margin="3" SelectedItem="{Binding ViewModel.SelectedGate, Mode=TwoWay}" SelectionChanged="GateView_SelectionChanged" MouseDoubleClick="GateView_MouseDoubleClick">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="Brush">
+                        <Border CornerRadius="4" Background="{DynamicResource ControlFillColorDefaultBrush}" HorizontalAlignment="Stretch">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="50"/>
+                                </Grid.RowDefinitions>
+
+                                <DockPanel Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="10" Margin="6" LastChildFill="False">
+                                    <Grid>
+                                        <TextBox x:Name="EditNameBox" Visibility="{Binding ShowNameEditor, Converter={StaticResource BoolToVisibilityConverter}}" Text="{Binding Name}" FontSize="15" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center" KeyDown="EditNameBox_KeyDown"/>
+                                        <TextBlock x:Name="DisplayNameBox" Visibility="{Binding ShowNameEditor, Converter={StaticResource BooleanToVisibilityReversedConverter}}"  Text="{Binding Name}" FontSize="15" FontWeight="Bold" DockPanel.Dock="Left" VerticalAlignment="Center"/>
+                                    </Grid>
+
+
+                                    <ui:ToggleSwitch IsChecked="{Binding isEnabled}" DockPanel.Dock="Right" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0" FontSize="10">ON/OFF</ui:ToggleSwitch>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ui:ListView>
+
+        </Border>
+
+        <Border x:Name="GateSettingsBox" Visibility="Hidden" Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" CornerRadius="4" Background="{DynamicResource ControlFillColorSecondaryBrush}" Margin="3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+
+                <DockPanel  Grid.Row="1" Grid.Column="0" LastChildFill="False">
+                    <TextBlock Margin="6" VerticalAlignment="Center">Direction Mode:</TextBlock>
+                    <RadioButton Margin="6" IsChecked="{Binding ViewModel.SelectedGate.OneWay, Mode=TwoWay}" GroupName="1">One-Way</RadioButton>
+                    <RadioButton Margin="6" IsChecked="{Binding ViewModel.SelectedGate.OneWay, Converter={StaticResource BooleanNegationConverter}, Mode=TwoWay}" GroupName="2">Two-Way</RadioButton>
+
+
+                    <StackPanel  DockPanel.Dock="Right" Orientation="Horizontal" Margin="6">
+                        <TextBlock Margin="6" VerticalAlignment="Center">Gate Script:</TextBlock>
+                        <ComboBox Width="200" IsEditable="True" ItemsSource="{Binding ViewModel.scriptService.ConfiguredScripts}" DisplayMemberPath="ScriptName" SelectedValuePath="ScriptName" SelectedValue="{Binding Path=ViewModel.SelectedGate.GateScript, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <!--Gate 1-->
+                <Border Grid.Column="0" Grid.Row="2" BorderBrush="{DynamicResource SystemAccentColorPrimaryBrush}" CornerRadius="4" BorderThickness="1" Margin="3">
+                    <Grid Grid.Column="0" Grid.Row="2" Margin="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock  Grid.Row="0" Grid.Column="0" Text="Gate 1" HorizontalAlignment="Center" FontWeight="Bold" FontSize="16" VerticalAlignment="Center">
+                            <TextBlock.TextDecorations>
+                                <TextDecoration Location="Underline" />
+                            </TextBlock.TextDecorations>
+                        </TextBlock>
+
+
+
+
+
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="X Position" HorizontalAlignment="Center" VerticalAlignment="Center"  FontStyle="Italic"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Y Position" HorizontalAlignment="Center" VerticalAlignment="Center" FontStyle="Italic"/>
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Z Position" HorizontalAlignment="Center" VerticalAlignment="Center" FontStyle="Italic"/>
+
+
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontSize="14" Text="World Position" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontSize="14" Text="Facing Direction" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+
+
+                        <ui:TextBox Grid.Row="1" Grid.Column="1" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP1x}"/>
+                        <ui:TextBox Grid.Row="1" Grid.Column="2" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP1y}"/>
+                        <ui:TextBox Grid.Row="1" Grid.Column="3" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP1z}"/>
+
+                        <ui:TextBox Grid.Row="2" Grid.Column="1" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD1x}"/>
+                        <ui:TextBox Grid.Row="2" Grid.Column="2" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD1y}"/>
+                        <ui:TextBox Grid.Row="2" Grid.Column="3" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD1z}"/>
+
+
+
+                        <Separator Grid.Column="4" Grid.Row="0" Grid.RowSpan="10" Margin="3"/>
+
+                        <Grid Grid.Column="5" Grid.Row="0" Grid.RowSpan="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="75"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Column="0" Text="On Server: " VerticalAlignment="Center" Margin="3" ToolTip="Where the gate will spawn at"/>
+                            <ComboBox Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" Margin="3" ItemsSource="{Binding ViewModel.Config.ConfiguredServers}" DisplayMemberPath="Name" SelectedValuePath="ServerID" SelectedValue="{Binding Path=ViewModel.SelectedGate.Gate1ServerID, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+
+
+                            <TextBlock Grid.Column="0" Grid.Row="1" Text="P-Effect Name:" TextWrapping="Wrap" VerticalAlignment="Center" Margin="3" ToolTip="Leave blank for none"/>
+                            <TextBox Grid.Column="1" Grid.Row="1" Margin="3" Text="{Binding ViewModel.SelectedGate.ParticleEffect1}"/>
+
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Detection Radius (m):" TextWrapping="Wrap" VerticalAlignment="Center" Margin="3" ToolTip="Leave blank for none"/>
+                            <TextBox Grid.Column="1" Grid.Row="2" Margin="3" Text="{Binding ViewModel.SelectedGate.DetectionRadius1}"/>
+                        </Grid>
+
+
+
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" FontSize="14" Text="Approaching Description" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <ui:TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="6" AcceptsReturn="True" Text="{Binding ViewModel.SelectedGate.Description1}"/>
+                    </Grid>
+                </Border>
+
+                <!--Gate 2-->
+                <Border Grid.Column="0" Grid.Row="3" BorderBrush="{DynamicResource SystemAccentColorPrimaryBrush}" CornerRadius="4" BorderThickness="1" Margin="3">
+                    <Grid Grid.Column="0" Grid.Row="2" Margin="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock  Grid.Row="0" Grid.Column="0" Text="Gate 2" HorizontalAlignment="Center" FontWeight="Bold" FontSize="16" VerticalAlignment="Center">
+                            <TextBlock.TextDecorations>
+                                <TextDecoration Location="Underline" />
+                            </TextBlock.TextDecorations>
+                        </TextBlock>
+
+
+
+
+
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="X Position" HorizontalAlignment="Center" VerticalAlignment="Center"  FontStyle="Italic"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Y Position" HorizontalAlignment="Center" VerticalAlignment="Center" FontStyle="Italic"/>
+                        <TextBlock Grid.Row="0" Grid.Column="3" Text="Z Position" HorizontalAlignment="Center" VerticalAlignment="Center" FontStyle="Italic"/>
+
+
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" FontSize="14" Text="World Position" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" FontSize="14" Text="Facing Direction" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+
+
+                        <ui:TextBox Grid.Row="1" Grid.Column="1" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP2x}"/>
+                        <ui:TextBox Grid.Row="1" Grid.Column="2" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP2y}"/>
+                        <ui:TextBox Grid.Row="1" Grid.Column="3" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VP2z}"/>
+
+                        <ui:TextBox Grid.Row="2" Grid.Column="1" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD2x}"/>
+                        <ui:TextBox Grid.Row="2" Grid.Column="2" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD2y}"/>
+                        <ui:TextBox Grid.Row="2" Grid.Column="3" Margin="6" VerticalAlignment="Center" Text="{Binding ViewModel.SelectedGate.VD2z}"/>
+
+
+
+                        <Separator Grid.Column="4" Grid.Row="0" Grid.RowSpan="10" Margin="3"/>
+
+                        <Grid Grid.Column="5" Grid.Row="0" Grid.RowSpan="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="75"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+
+                            <TextBlock Grid.Column="0" Text="On Server: " VerticalAlignment="Center" Margin="3" ToolTip="Where the gate will spawn at"/>
+                            <ComboBox Grid.Column="1" Grid.Row="0" HorizontalAlignment="Stretch" Margin="3"  ItemsSource="{Binding ViewModel.Config.ConfiguredServers}" DisplayMemberPath="Name" SelectedValuePath="ServerID" SelectedValue="{Binding Path=ViewModel.SelectedGate.Gate2ServerID, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+
+
+                            <TextBlock Grid.Column="0" Grid.Row="1" Text="P-Effect Name:" TextWrapping="Wrap" VerticalAlignment="Center" Margin="3" ToolTip="Leave blank for none"/>
+                            <TextBox Grid.Column="1" Grid.Row="1" Margin="3" Text="{Binding ViewModel.SelectedGate.ParticleEffect2}"/>
+
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Detection Radius (m):" TextWrapping="Wrap" VerticalAlignment="Center" Margin="3" ToolTip="Leave blank for none"/>
+                            <TextBox Grid.Column="1" Grid.Row="2" Margin="3" Text="{Binding ViewModel.SelectedGate.DetectionRadius2}"/>
+                        </Grid>
+
+
+
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" FontSize="14" Text="Approaching Description" TextWrapping="Wrap" Margin="3" TextAlignment="Center" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                        <ui:TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="6" AcceptsReturn="True" Text="{Binding ViewModel.SelectedGate.Description2}"/>
+
+
+
+
+
+
+
+
+                    </Grid>
+                </Border>
+
+
+
+
+
+
+
+            </Grid>
+
+
+        </Border>
+
+    </Grid>
+</Page>

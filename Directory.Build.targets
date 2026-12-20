@@ -1,0 +1,7 @@
+<Project>
+  <!-- The SeamlessClient submodule's Debug OutputPath points at a local Pulsar install. Keep its build output inside the submodule. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'SeamlessClient'">
+    <OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\</OutputPath>
+    <OutDir>$(OutputPath)</OutDir>
+  </PropertyGroup>
+</Project>

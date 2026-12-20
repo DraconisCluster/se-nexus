@@ -1,0 +1,4 @@
+[submodule "SeamlessClient"]
+	path = SeamlessClient
+	url = https://github.com/Casimir255/SeamlessClient.git
+	ignore = untracked

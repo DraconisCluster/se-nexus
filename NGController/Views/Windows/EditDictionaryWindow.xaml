@@ -1,0 +1,39 @@
+﻿<ui:FluentWindow x:Class="NGController.Views.Windows.EditDictionaryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NGController.Views.Windows"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+        mc:Ignorable="d"
+        ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+        ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+        Title="EditDictionaryWindow" Height="450" Width="450" ResizeMode="NoResize">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.ColumnSpan="3" Title="Dictionary Editor" ShowMinimize="False" ShowMaximize="False"/>
+
+        <ui:DataGrid x:Name="ItemGrid" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="5*" Header="Key" Binding="{Binding Key}"/>
+                <DataGridTextColumn Width="3*" Header="Value" Binding="{Binding Value}"/>
+            </DataGrid.Columns>
+        </ui:DataGrid>
+
+        <Button Grid.Row="2" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" Margin="3" Click="AddNew_OnClick">Add Row</Button>
+        <Button Grid.Row="3" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" Margin="3" Click="Save_Click">Save Changes</Button>
+
+
+    </Grid>
+</ui:FluentWindow>

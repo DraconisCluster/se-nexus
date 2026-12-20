@@ -1,0 +1,39 @@
+@page "/setup"
+@inject NGController.Web.Auth.AdminLoginService LoginService
+
+<PageTitle>First-time setup - Nexus Controller</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="mt-16">
+    <MudPaper Class="pa-6" Elevation="3">
+        <MudText Typo="Typo.h5" Class="mb-2">First-time setup</MudText>
+        <MudText Typo="Typo.body2" Class="mb-4">Create the admin password. It is stored as a salted hash and cannot be changed from this page.</MudText>
+
+        @if (LoginService.IsConfigured)
+        {
+            <MudAlert Severity="Severity.Info" Class="mb-4">An admin password is already set. <a href="/login">Go to login</a>.</MudAlert>
+        }
+        else
+        {
+            @if (ErrorCode == "length")
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">Password must be at least 8 characters.</MudAlert>
+            }
+            else if (ErrorCode == "mismatch")
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">Passwords do not match.</MudAlert>
+            }
+
+            @* Plain HTML form: the POST handler in Program.cs saves the hash *@
+            <form method="post" action="/account/setup">
+                <MudTextField T="string" Label="Password (min 8 characters)" InputType="InputType.Password" Name="password" Required="true" Variant="Variant.Outlined" />
+                <MudTextField T="string" Label="Confirm password" InputType="InputType.Password" Name="confirm" Required="true" Variant="Variant.Outlined" Class="mt-4" />
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" FullWidth="true" Class="mt-4">Create password</MudButton>
+            </form>
+        }
+    </MudPaper>
+</MudContainer>
+
+@code {
+    [SupplyParameterFromQuery(Name = "error")]
+    public string ErrorCode { get; set; }
+}

@@ -1,0 +1,16 @@
+[web_server]
+bind_address = "*"
+http_port = 8080
+https_port = 443
+hsts = false
+ssl_certificate_file = ""
+ssl_certificate_password = ""
+[database]
+host_name = ""
+port = 5432
+database_name = ""
+username = ""
+password = ""
+[discord_config]
+token_apikey = ""
+command_channel_id = 0

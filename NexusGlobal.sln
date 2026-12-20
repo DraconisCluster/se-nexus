@@ -1,0 +1,92 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NGController", "NGController\NGController.csproj", "{FC056E84-A20B-420D-ACE4-EC97FEC8E125}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NGPlugin", "NGPlugin\NGPlugin.csproj", "{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{97B89E9F-2027-4317-956A-4517519D3E18}"
+	ProjectSection(SolutionItems) = preProject
+		Setup (run before opening solution).bat = Setup (run before opening solution).bat
+	EndProjectSection
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "NexusAPI", "NexusAPI\NexusAPI.shproj", "{D8833593-4339-4993-BD74-25AD8E084B23}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NGController.Web", "NGController.Web\NGController.Web.csproj", "{3157E936-D01F-4E77-9B43-485F2A43D7C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeamlessClient", "SeamlessClient\SeamlessClient.csproj", "{883B492D-823E-4CC3-BD35-07FEF06F8359}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|x64.Build.0 = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Debug|x86.Build.0 = Debug|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|x64.ActiveCfg = Release|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|x64.Build.0 = Release|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|x86.ActiveCfg = Release|Any CPU
+		{FC056E84-A20B-420D-ACE4-EC97FEC8E125}.Release|x86.Build.0 = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|x64.Build.0 = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Debug|x86.Build.0 = Debug|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|x64.ActiveCfg = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|x64.Build.0 = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|x86.ActiveCfg = Release|Any CPU
+		{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}.Release|x86.Build.0 = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|x64.Build.0 = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Debug|x86.Build.0 = Debug|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|x64.ActiveCfg = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|x64.Build.0 = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|x86.ActiveCfg = Release|Any CPU
+		{3157E936-D01F-4E77-9B43-485F2A43D7C2}.Release|x86.Build.0 = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|x64.Build.0 = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Debug|x86.Build.0 = Debug|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|Any CPU.Build.0 = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x64.ActiveCfg = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x64.Build.0 = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x86.ActiveCfg = Release|Any CPU
+		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C06629B0-8921-4394-A367-A014EC8E8FE0}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		NexusAPI\NexusAPI.projitems*{3157e936-d01f-4e77-9b43-485f2a43d7c2}*SharedItemsImports = 5
+		NexusAPI\NexusAPI.projitems*{9bff7b79-d5ce-483d-bf0d-4439c7e24a30}*SharedItemsImports = 4
+		NexusAPI\NexusAPI.projitems*{d8833593-4339-4993-bd74-25ad8e084b23}*SharedItemsImports = 13
+		NexusAPI\NexusAPI.projitems*{fc056e84-a20b-420d-ace4-ec97fec8e125}*SharedItemsImports = 5
+	EndGlobalSection
+EndGlobal

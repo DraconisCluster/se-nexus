@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Only copy English satellite assemblies from NuGet packages (e.g. AutoUpdater.NET, Roslyn), not one folder per language. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+    <!-- GitHub's NuGet dependency submission restores Windows projects on Linux. -->
+    <EnableWindowsTargeting Condition="'$(EnableWindowsTargeting)' == ''">true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

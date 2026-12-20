@@ -1,0 +1,64 @@
+﻿<UserControl x:Class="NGPlugin.UI.UserControlInterface"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:NGPlugin.UI"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <StackPanel Orientation="Vertical">
+            <GroupBox Header="Matched Controller Network Configs">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+
+
+                    <TextBlock Text="TCP Controller IP or Domain: " Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"  VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="3" Text="{Binding ControllerIP}"/>
+
+                    <TextBlock Text="Publisher Port: " Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="2" Margin="3" Text="{Binding PublisherPort}"/>
+
+                    <TextBlock Text="Subscriber Port: " Grid.Row="0" Grid.Column="3" VerticalAlignment="Center"/>
+                    <TextBox Grid.Row="1" Grid.Column="3" Margin="3" Text="{Binding SubscriberPort}"/>
+
+
+                    <TextBlock Text="This Server ID:" Grid.Column="0" Grid.Row="2" Margin="3"/>
+                    <TextBox Grid.Row="2" Grid.Column="1" Margin="3" Text="{Binding ServerID}"/>
+                    <TextBlock Text="(This should match ID in controller)" Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="2" Margin="3"/>
+
+                    <TextBlock Text="DebugMode:" Grid.Column="0" Grid.Row="3" Margin="3"/>
+                    <CheckBox Grid.Row="3" Grid.Column="1" Margin="3" IsChecked="{Binding debugMode}"/>
+                    <TextBlock Text="(Enables juicy log spam)" Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="3" Margin="3"/>
+
+                    <Separator Grid.Row="4" Grid.ColumnSpan="5" Margin="3,12,3,12"/>
+
+                    <TextBlock Text="Enable Network Encryption:" Grid.Column="0" Grid.Row="5" Margin="3"/>
+                    <CheckBox Grid.Row="5" Grid.Column="1" Margin="3" IsChecked="{Binding EnableNetworkEncryption}"/>
+                    <TextBlock Text="(Must match controller setting)" Grid.Column="2" Grid.ColumnSpan="3" Grid.Row="5" Margin="3"/>
+
+                    <TextBlock Text="Network Encryption Key: " Grid.Column="0" Grid.Row="6" Margin="3"/>
+                    <TextBox Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="4" Margin="3" Text="{Binding NetworkEncryptionKey}"/>
+
+                </Grid>
+            </GroupBox>
+
+        </StackPanel>
+    </Grid>
+</UserControl>

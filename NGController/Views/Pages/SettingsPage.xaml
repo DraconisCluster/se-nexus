@@ -1,0 +1,238 @@
+﻿<Page
+    x:Class="NGController.Views.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helpers="clr-namespace:NGController.Views.Converters"
+    xmlns:local="clr-namespace:NGController.Views.Pages"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    Title="SettingsPage"
+    d:DataContext="{d:DesignInstance local:SettingsPage,
+                                     IsDesignTimeCreatable=False}"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    ui:Design.Background="{DynamicResource ApplicationBackgroundBrush}"
+    ui:Design.Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    ScrollViewer.CanContentScroll="False"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <helpers:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
+    </Page.Resources>
+
+
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+
+        <ScrollViewer Grid.Row="0" Grid.RowSpan="3" Grid.Column="0">
+            <StackPanel Margin="16,0">
+
+
+
+                <!-- Lobby joining -->
+                <ui:CardExpander Margin="0,8,0,0" Icon="GlobePerson20" IsExpanded="True">
+                    <HeaderedContentControl.Header>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Lobby Joining" />
+                            <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Applies to all lobbies on this controller" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </HeaderedContentControl.Header>
+                    <StackPanel Margin="3">
+                        <CheckBox x:Name="StayInLobbyWhenJoiningCheckBox" IsChecked="{Binding ViewModel.Config.StayInLobbyWhenJoining, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                            <TextBlock Text="Stay in lobby when joining" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <TextBlock Margin="0,6,0,0" Text="If unchecked, players automatically transfer to their last server." TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:CardExpander>
+
+                <!--Network Configs-->
+                <ui:CardExpander Margin="0,8,0,0" Icon="Earth16" IsEnabled="True" IsExpanded="False">
+                    <HeaderedContentControl.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock FontSize="13" FontWeight="Medium" Text="Network Configs" />
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Main network configuration for the Nexus Controller" />
+                            </StackPanel>
+                        </Grid>
+                    </HeaderedContentControl.Header>
+
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Enable Network Encryption: " Margin="3" VerticalAlignment="Center"/>
+                        <CheckBox Grid.Row="0" Grid.Column="1" Margin="3" VerticalAlignment="Center" IsChecked="{Binding ViewModel.Config.EnableNetworkEncryption}"/>
+
+                        <TextBlock Grid.Row="1" Text="Network Encryption Key: " Margin="3" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Margin="3" Text="{Binding ViewModel.Config.NetworkEncryptionKey}"/>
+                        <Button x:Name="GenerateEncryptionKeyBTN" Grid.Row="1" Grid.Column="2" Margin="3" Padding="8,0" Click="GenerateEncryptionKey_Click">Generate New Key</Button>
+
+                        <TextBlock Grid.Row="2" Text="TCP Publish SyncPort: " Margin="3" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Margin="3" Text="{Binding ViewModel.Config.PubSyncPort}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="TCP Subscriber SyncPort: " Margin="3" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" Margin="3" Text="{Binding ViewModel.Config.SubSyncPort}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="TCP Direct Comms Port: " Margin="3" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" Margin="3" Text="{Binding ViewModel.Config.DirectCommsPort}"/>
+
+
+                    </Grid>
+                </ui:CardExpander>
+
+
+
+                <!--SQL Configs-->
+                <ui:CardExpander Margin="0,8,0,0" Icon="Database20" IsEnabled="True" IsExpanded="False">
+                    <HeaderedContentControl.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock FontSize="13" FontWeight="Medium" Text="Postgres SQL Configs" />
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="SQL integration configs and connection tests" />
+                            </StackPanel>
+                        </Grid>
+                    </HeaderedContentControl.Header>
+
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="80"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="5" FontSize="20" FontWeight="Medium" Text="Connection Settings:" />
+                        <TextBlock Grid.Row="1" Margin="0,12,0,0" Text="SQL Host: " />
+                        <TextBox Grid.Row="1" Grid.Column="1" Margin="3" Text="{Binding ViewModel.Config.SQLHost}" ToolTip="IP of SQL Server" />
+
+
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text=":" HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold" FontSize="16"/>
+                        <TextBox Grid.Row="1" Grid.Column="3" Margin="3" Text="{Binding ViewModel.Config.SQLPort}" ToolTip="Port of SQL Server"/>
+
+
+                        <TextBlock Grid.Row="2" Margin="0,12,0,0" Text="Database Name: " />
+                        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Margin="3" Text="{Binding ViewModel.Config.SQLDatabase}"/>
+
+                        <TextBlock Grid.Row="3" Margin="0,12,0,0" Text="Username: " />
+                        <TextBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="3" Margin="3" Text="{Binding ViewModel.Config.SQLUsername}"/>
+
+                        <TextBlock Grid.Row="4" Margin="0,12,0,0" Text="Password: " />
+                        <ui:PasswordBox x:Name="SQLPasswordBox" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="3" Margin="3" PlaceholderText="SQL Password..." PasswordChanged="SQLPasswordBox_PasswordChanged" />
+
+
+
+                        <Button x:Name="ConnectionTestBTN" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="4" Margin="3" HorizontalAlignment="Stretch" Click="Button_Click">Test Connection (10s-20s)</Button>
+                        <ui:Badge x:Name="SQLConnectionFeedback" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="4" Margin="3" Height="30" HorizontalAlignment="Stretch" Appearance="Transparent"/>
+
+                    </Grid>
+                </ui:CardExpander>
+
+                <ui:CardExpander Margin="0,8,0,0" IsEnabled="True" IsExpanded="False">
+                    <HeaderedContentControl.Header>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock FontSize="13" FontWeight="Medium" Text="Nexus v2 Import" />
+                            <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Import *.dat player data files from Nexus v2" />
+                        </StackPanel>
+                    </HeaderedContentControl.Header>
+
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Cluster:" Margin="3" VerticalAlignment="Center"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1" Margin="3" ItemsSource="{Binding ViewModel.Config.ConfiguredClusters}" DisplayMemberPath="ClusterName" SelectedValue="{Binding ViewModel.NexusImportCluster}" />
+                        
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="PlayerData folder:" Margin="3" VerticalAlignment="Center"/>
+                        <Button Grid.Row="1" Grid.Column="1" Click="ImportV2Data_Click" Margin="3">Open Folder</Button>
+
+
+
+
+                    </Grid>
+                </ui:CardExpander>
+            </StackPanel>
+
+        </ScrollViewer>
+
+        <RichTextBox Grid.Row="0" Grid.Column="1" IsReadOnly="True" Margin="6" Focusable="False">
+            <FlowDocument>
+
+                <Paragraph TextAlignment="Center" FontSize="14" FontWeight="Bold" FontFamily="Consolas" Focusable="False">
+                    <Underline>About Nexus</Underline>
+                </Paragraph>
+
+                <Paragraph FontSize="12" FontWeight="Bold" FontFamily="Consolas" Focusable="False">
+                    <Underline>Developers:</Underline>
+                    <LineBreak/>
+                    Nexus Creator: Casimir7
+                    <LineBreak/>
+                    Secondary Developer: Avaness (Plugin Loader Developer)
+                </Paragraph>
+
+                <Paragraph FontSize="12" FontWeight="Bold" FontFamily="Consolas" Focusable="False">
+                    <Underline>Supporters:</Underline>
+                    <LineBreak/>
+                    Huge thanks to everyone who supported this project from the begining through patreon and paypal. This has been a massive project that is the backbone of large server communities and
+                </Paragraph>
+
+
+
+            </FlowDocument>
+        </RichTextBox>
+
+        <ui:Button x:Name="CheckForUpdatesButton" Icon="{ui:SymbolIcon ArrowCounterclockwiseDashes20}" Grid.Row="1" Grid.Column="1" Margin="6,6,6,12" HorizontalAlignment="Stretch" Click="CheckForUpdatesButton_Click">Check for Updates</ui:Button>
+
+
+
+
+    </Grid>
+
+
+
+</Page>

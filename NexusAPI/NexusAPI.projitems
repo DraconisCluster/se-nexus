@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>d8833593-4339-4993-bd74-25ad8e084b23</SharedGUID>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration">
+    <Import_RootNamespace>NexusAPI</Import_RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\Category.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\Display.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\PatchAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\PatchPostfix.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\PatchPrefix.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\Range.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Attributes\SyncAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ClusterData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ConfigGroupData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\GateData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)configapi\LobbyData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ModItemData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\PluginItemData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\SectorData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\SectorShapeEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)configapi\SectorBorderTexture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerNet.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\WarpData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\ChatSyncMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\CommandQueueRequest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\ConfigRequest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\ControllerEventsMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\DLinkMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\EconMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\FactionDiscordMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\GateUpdateMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\HealthCheckMsg.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\HeartBeatRequest.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\LobbyMessages.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\OnlinePlayer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\OnlineServer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\PlayerDef.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\PlayerJoinedMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\PlayerLeftMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\PlayerMetadataMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\PlayerSectorMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\ReqRepConfirmationMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\RequestPrefabMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\ServerSaveStructure.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\SunRotationMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\TorchCommandMsg.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Messages\WarpMessage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\MessageBase.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\Msg.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\NetPoller.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\NetPublisher.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\NetRequestReply.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Networking\NetSubscriber.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Scripts\AllScriptsMsg.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Scripts\ScriptData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Scripts\ScriptEvents.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Scripts\ScriptType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\BlockLimits.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\DirectMsgType.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\GameSessionSettings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)structures\LimitBlocksByOptionEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\MessageTypes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\MyBlockLimitsEnabledEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\MyEnvironmentHostilityEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\MyGameModeEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\MyOnlineEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\SerializableColor.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\ServerStatusEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\SharedPersistent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\SharedViewModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utilities\Extensions.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utilities\NetUtils.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)utilities\SerializableDictionary.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utilities\TreeNode.cs" />
+  </ItemGroup>
+</Project>

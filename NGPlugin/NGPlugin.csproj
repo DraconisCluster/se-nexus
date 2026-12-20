@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\protobuf-net.BuildTools.3.2.33\build\protobuf-net.BuildTools.props" Condition="Exists('..\packages\protobuf-net.BuildTools.3.2.33\build\protobuf-net.BuildTools.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9BFF7B79-D5CE-483D-BF0D-4439C7E24A30}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <RootNamespace>NGPlugin</RootNamespace>
+    <AssemblyName>NGPlugin</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+    <LangVersion>latest</LangVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <LangVersion>latest</LangVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Nlog.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="API\ModAPIMsg.cs" />
+    <Compile Include="API\ModAPISync.cs" />
+    <Compile Include="API\NexusServerAPI.cs" />
+    <Compile Include="API\ServerDataMsgAPI.cs" />
+    <Compile Include="BoundarySystem\CharacterTransportMessage.cs" />
+    <Compile Include="BoundarySystem\ClientBorderSync.cs" />
+    <Compile Include="BoundarySystem\EntityScanner.cs" />
+    <Compile Include="BoundarySystem\GridJumpIntercept.cs" />
+    <Compile Include="BoundarySystem\GridTransportMessage.cs" />
+    <Compile Include="BoundarySystem\PlayerItem.cs" />
+    <Compile Include="BoundarySystem\PlayerTransportSync.cs" />
+    <Compile Include="BoundarySystem\RegionHandler.cs" />
+    <Compile Include="BoundarySystem\Sectors\BoxSector.cs" />
+    <Compile Include="BoundarySystem\Sectors\SectorAPI.cs" />
+    <Compile Include="BoundarySystem\Sectors\SphereSector.cs" />
+    <Compile Include="BoundarySystem\Sectors\TorusSector.cs" />
+    <Compile Include="Commands\WarpCommands.cs" />
+    <Compile Include="Config\ClusterAPI.cs" />
+    <Compile Include="Config\ControllerConfig.cs" />
+    <Compile Include="Config\GateAPI.cs" />
+    <Compile Include="Config\ServerAPI.cs" />
+    <Compile Include="Config\SpawnPadAPI.cs" />
+    <Compile Include="GameFixes\EntityYeeter.cs" />
+    <Compile Include="GameFixes\TorchFlowDocument.cs" />
+    <Compile Include="LobbySystems\SpawnPad.cs" />
+    <Compile Include="Messages\LaserAntennaMsg.cs" />
+    <Compile Include="Messages\ClientMessageUtilities.cs" />
+    <Compile Include="Messages\GridBuilder.cs" />
+    <Compile Include="Messages\OnlinePlayerData.cs" />
+    <Compile Include="Messages\PlayerSpawnPoints.cs" />
+    <Compile Include="Messages\RespawnPointInfo.cs" />
+    <Compile Include="Structures\NexusAntenna.cs" />
+    <Compile Include="Scripts\CompiledScriptAPI.cs" />
+    <Compile Include="Scripts\ScriptAPI.cs" />
+    <Compile Include="Scripts\ScriptCompiler.cs" />
+    <Compile Include="Scripts\TestScript.cs" />
+    <Compile Include="SeamlessClients\SerializedClientState.cs" />
+    <Compile Include="Structures\CharacterJumpStruct.cs" />
+    <Compile Include="LobbySystems\PlayerPadUse.cs" />
+    <Compile Include="Structures\QuestLog.cs" />
+    <Compile Include="LobbySystems\SpawnTimer.cs" />
+    <Compile Include="SyncBase.cs" />
+    <Compile Include="SyncComponents\Gameplay\EntityIDSync.cs" />
+    <Compile Include="SyncComponents\Factions\FactionDiscordSync.cs" />
+    <Compile Include="SyncComponents\Servers\ControllerEventsSync.cs" />
+    <Compile Include="SyncComponents\Gameplay\GlobalEncounters.cs" />
+    <Compile Include="SyncComponents\Chat\LaserAntennaSync.cs" />
+    <Compile Include="SyncComponents\Servers\ModInjector.cs" />
+    <Compile Include="SyncComponents\Servers\NexusStatusLCDs.cs" />
+    <Compile Include="SyncComponents\Gameplay\SunRotationSync.cs" />
+    <Compile Include="GameFixes\SendPacketFixComponent.cs" />
+    <Compile Include="Scripts\ScriptedSpawnSystem.cs" />
+    <Compile Include="BoundarySystem\TransportSync.cs" />
+    <Compile Include="Commands\IngameCommands.cs" />
+    <Compile Include="SyncComponents\Chat\ChatSync.cs" />
+    <Compile Include="SyncComponents\Chat\CommandSync.cs" />
+    <Compile Include="SyncComponents\Gameplay\EconSync.cs" />
+    <Compile Include="SyncComponents\Factions\FactionSync.cs" />
+    <Compile Include="BoundarySystem\GateSync.cs" />
+    <Compile Include="SyncComponents\Servers\InfoProviderComponent.cs" />
+    <Compile Include="LobbySystems\Lobby.cs" />
+    <Compile Include="SyncComponents\Servers\OnlineServerSync.cs" />
+    <Compile Include="SyncComponents\Players\IdentitySync.cs" />
+    <Compile Include="SyncComponents\Players\PlayerEvents.cs" />
+    <Compile Include="SyncComponents\Players\PlayerMetadataSync.cs" />
+    <Compile Include="SyncComponents\Players\ProgressionSync.cs" />
+    <Compile Include="SyncComponents\Factions\ReputationSync.cs" />
+    <Compile Include="SyncComponents\Players\RespawnSync.cs" />
+    <Compile Include="SyncComponents\Players\RoleSync.cs" />
+    <Compile Include="SyncComponents\Servers\SaveSync.cs" />
+    <Compile Include="LobbySystems\SpawnPadSync.cs" />
+    <Compile Include="Config\Configs.cs" />
+    <Compile Include="Main.cs" />
+    <Compile Include="Messages\GateVisualMessage.cs" />
+    <Compile Include="Messages\RespawnRequestMessage.cs" />
+    <Compile Include="Messages\ScriptedSpawnMessage.cs" />
+    <Compile Include="SeamlessClients\SeamlessControlSync.cs" />
+    <Compile Include="SyncComponents\Gameplay\WarpSync.cs" />
+    <Compile Include="UI\UserControlInterface.xaml.cs">
+      <DependentUpon>UserControlInterface.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Utilities\AsyncInvoke.cs" />
+    <Compile Include="Utilities\EntitySerializer.cs" />
+    <Compile Include="Utilities\Extensions.cs" />
+    <Compile Include="Utilities\GameEvents.cs" />
+    <Compile Include="Utilities\GameUtils.cs" />
+    <Compile Include="Utilities\LocalNetUtils.cs" />
+    <Compile Include="Utilities\NexusEntityRemapHelper.cs" />
+    <Compile Include="Utilities\ParallelSpawner.cs" />
+    <Compile Include="Utilities\SteamIntercept.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony, Version=2.4.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Lib.Harmony.2.4.2\lib\net48\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="AsyncIO, Version=0.1.69.0, Culture=neutral, PublicKeyToken=44a94435bd6f33f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\AsyncIO.0.1.69\lib\net40\AsyncIO.dll</HintPath>
+    </Reference>
+    <Reference Include="HavokWrapper">
+      <HintPath>..\TorchBinaries\DedicatedServer64\HavokWrapper.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.7, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.7\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.10.0.7\lib\net462\Microsoft.Extensions.DependencyInjection.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions">
+      <HintPath>..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.7\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.6.0.0\lib\net462\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Microsoft.CodeAnalysis.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeAnalysis.CSharp">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Microsoft.CodeAnalysis.CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="NaCl, Version=0.1.13.0, Culture=neutral, PublicKeyToken=827c20e50a9775fa, processorArchitecture=MSIL">
+      <HintPath>..\packages\NaCl.Net.0.1.13\lib\net472\NaCl.dll</HintPath>
+    </Reference>
+    <Reference Include="NetMQ, Version=4.0.4.0, Culture=neutral, PublicKeyToken=a6decef4ddc58b3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\NetMQ.4.0.4\lib\net472\NetMQ.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\TorchBinaries\NLog.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="ProtoBuf.Net">
+      <HintPath>..\TorchBinaries\DedicatedServer64\ProtoBuf.Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ProtoBuf.Net.Core">
+      <HintPath>..\TorchBinaries\DedicatedServer64\ProtoBuf.Net.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Sandbox.Common">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Sandbox.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Sandbox.Game">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Sandbox.Game.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Sandbox.Game.XmlSerializers">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Sandbox.Game.XmlSerializers.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Sandbox.Graphics">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Sandbox.Graphics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SpaceEngineers.Game">
+      <HintPath>..\TorchBinaries\DedicatedServer64\SpaceEngineers.Game.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SpaceEngineers.ObjectBuilders">
+      <HintPath>..\TorchBinaries\DedicatedServer64\SpaceEngineers.ObjectBuilders.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Steamworks.NET">
+      <HintPath>..\TorchBinaries\DedicatedServer64\Steamworks.NET.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Collections.Immutable, Version=10.0.0.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\TorchBinaries\DedicatedServer64\System.Collections.Immutable.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection.Metadata, Version=8.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\TorchBinaries\DedicatedServer64\System.Reflection.Metadata.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.ValueTuple" />
+    <Reference Include="System.Windows" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Torch">
+      <HintPath>..\TorchBinaries\Torch.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Torch.API">
+      <HintPath>..\TorchBinaries\Torch.API.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Torch.Server">
+      <HintPath>..\TorchBinaries\Torch.Server.exe</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VRage">
+      <HintPath>..\TorchBinaries\DedicatedServer64\VRage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VRage.Game">
+      <HintPath>..\TorchBinaries\DedicatedServer64\VRage.Game.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VRage.Library">
+      <HintPath>..\TorchBinaries\DedicatedServer64\VRage.Library.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VRage.Math">
+      <HintPath>..\TorchBinaries\DedicatedServer64\VRage.Math.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VRage.Steam">
+      <HintPath>..\TorchBinaries\DedicatedServer64\VRage.Steam.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="UI\UserControlInterface.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="manifest.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\packages\protobuf-net.BuildTools.3.2.33\analyzers\dotnet\cs\protobuf-net.BuildTools.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SeamlessClient\SeamlessClient.csproj">
+      <Project>{883B492D-823E-4CC3-BD35-07FEF06F8359}</Project>
+      <Name>SeamlessClient</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="..\NexusAPI\NexusAPI.projitems" Label="Shared" />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if "$(ConfigurationName)" == "Release" (
+    if exist "$(MSBuildProjectDirectory)\..\NexusRelease\Plugin" rd /s /q "$(MSBuildProjectDirectory)\..\NexusRelease\Plugin"
+    mkdir "$(MSBuildProjectDirectory)\..\NexusRelease\Plugin" &amp;&amp; xcopy /e /y "$(MSBuildProjectDirectory)\..\NGPlugin\bin\Release" "$(MSBuildProjectDirectory)\..\NexusRelease\Plugin"
+)</PostBuildEvent>
+  </PropertyGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\protobuf-net.BuildTools.3.2.33\build\protobuf-net.BuildTools.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\protobuf-net.BuildTools.3.2.33\build\protobuf-net.BuildTools.props'))" />
+    <Error Condition="!Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+  <Import Project="..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('..\packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+</Project>

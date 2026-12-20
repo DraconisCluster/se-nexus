@@ -1,0 +1,138 @@
+@using System.Collections
+@using System.Collections.Generic
+@using System.Reflection
+@using System.Xml.Serialization
+@using NGController.Web.Configs
+
+<MudGrid>
+    @foreach (var prop in fields)
+    {
+        <MudItem xs="12" md="6">
+            @if (prop.PropertyType == typeof(bool))
+            {
+                <MudSwitch T="bool" Label="@prop.Name" Checked="@((bool)prop.GetValue(Model))"
+                           CheckedChanged="@((bool v) => SetFlag(prop, v))" Color="Color.Primary" />
+            }
+            else if (IsInteger(prop.PropertyType))
+            {
+                <MudNumericField T="long" Label="@prop.Name" Variant="Variant.Outlined"
+                                 Value="@Convert.ToInt64(prop.GetValue(Model))"
+                                 ValueChanged="@((long v) => SetNumber(prop, v))"
+                                 Min="@MinOf(prop.PropertyType)" Max="@MaxOf(prop.PropertyType)" />
+            }
+            else
+            {
+                <MudTextField T="string" Label="@prop.Name" Variant="Variant.Outlined"
+                              InputType="@InputFor(prop.Name)"
+                              Text="@TextOf(prop)"
+                              TextChanged="@((string v) => SetText(prop, v))"
+                              Error="@parseErrors.ContainsKey(prop.Name)"
+                              ErrorText="@ErrorFor(prop.Name)" />
+            }
+        </MudItem>
+    }
+</MudGrid>
+
+@if (collections.Count > 0)
+{
+    <MudText Typo="Typo.subtitle2" Class="mt-6 mb-2">Lists (not editable here)</MudText>
+    @foreach (var c in collections)
+    {
+        <MudChip T="string" Variant="Variant.Outlined" Size="Size.Small">@c.Name: @c.Count</MudChip>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public object Model { get; set; }
+
+    /// Fields that should be masked on screen.
+    private static readonly HashSet<string> SensitiveFields = new HashSet<string> { "BotToken", "SQLPassword", "NetworkEncryptionKey" };
+
+    private readonly Dictionary<string, string> parseErrors = new Dictionary<string, string>();
+    private List<PropertyInfo> fields = new List<PropertyInfo>();
+    private List<(string Name, int Count)> collections = new List<(string Name, int Count)>();
+    private object scannedModel;
+
+    protected override void OnParametersSet()
+    {
+        // Only rescan when the model instance changes (a reset or save hands us a new draft)
+        if (ReferenceEquals(scannedModel, Model))
+            return;
+
+        scannedModel = Model;
+        parseErrors.Clear();
+        fields = new List<PropertyInfo>();
+        collections = new List<(string Name, int Count)>();
+
+        foreach (var p in Model.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+        {
+            if (!p.CanRead || p.GetCustomAttribute<XmlIgnoreAttribute>() != null)
+                continue;
+
+            // Skip plumbing from the base classes (ParentModel, Root, etc.)
+            if (p.DeclaringType == typeof(NexusAPI.Structures.SharedViewModel) || p.DeclaringType == typeof(ConfigModelBase))
+                continue;
+
+            if (p.PropertyType != typeof(string) && typeof(IEnumerable).IsAssignableFrom(p.PropertyType))
+            {
+                int count = ((IEnumerable)p.GetValue(Model))?.Cast<object>().Count() ?? 0;
+                collections.Add((p.Name, count));
+                continue;
+            }
+
+            if (p.CanWrite && IsSupported(p.PropertyType))
+                fields.Add(p);
+        }
+    }
+
+    private static bool IsInteger(Type t) =>
+        t == typeof(byte) || t == typeof(ushort) || t == typeof(int) || t == typeof(long);
+
+    private static bool IsSupported(Type t) =>
+        t == typeof(bool) || t == typeof(string) || t == typeof(ulong) || t == typeof(Guid) || IsInteger(t);
+
+    private static long MinOf(Type t) =>
+        t == typeof(byte) || t == typeof(ushort) ? 0 : t == typeof(int) ? int.MinValue : long.MinValue;
+
+    private static long MaxOf(Type t) =>
+        t == typeof(byte) ? byte.MaxValue : t == typeof(ushort) ? ushort.MaxValue : t == typeof(int) ? int.MaxValue : long.MaxValue;
+
+    private static InputType InputFor(string name) =>
+        SensitiveFields.Contains(name) ? InputType.Password : InputType.Text;
+
+    private string TextOf(PropertyInfo prop) => prop.GetValue(Model)?.ToString() ?? string.Empty;
+
+    private string ErrorFor(string name) => parseErrors.TryGetValue(name, out var message) ? message : null;
+
+    private void SetFlag(PropertyInfo prop, bool value) => prop.SetValue(Model, value);
+
+    private void SetNumber(PropertyInfo prop, long value) =>
+        prop.SetValue(Model, Convert.ChangeType(value, prop.PropertyType));
+
+    private void SetText(PropertyInfo prop, string text)
+    {
+        parseErrors.Remove(prop.Name);
+
+        if (prop.PropertyType == typeof(string))
+        {
+            prop.SetValue(Model, text ?? string.Empty);
+            return;
+        }
+
+        if (prop.PropertyType == typeof(ulong) && ulong.TryParse(text, out var u))
+        {
+            prop.SetValue(Model, u);
+            return;
+        }
+
+        if (prop.PropertyType == typeof(Guid) && Guid.TryParse(text, out var g))
+        {
+            prop.SetValue(Model, g);
+            return;
+        }
+
+        // Keep the last valid value and show why this one was rejected
+        parseErrors[prop.Name] = $"Not a valid {prop.PropertyType.Name}.";
+    }
+}
