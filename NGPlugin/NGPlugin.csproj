@@ -315,7 +315,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SeamlessClient\SeamlessClient.csproj">
-      <Project>{883B492D-823E-4CC3-BD35-07FEF06F8359}</Project>
+      <Project>{883b492d-823e-4cc3-bd35-07fef06f8359}</Project>
       <Name>SeamlessClient</Name>
     </ProjectReference>
   </ItemGroup>
