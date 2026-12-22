@@ -83,11 +83,18 @@ namespace NexusAPI.Structures
                 }
 
             }
+#if NEXUS_HEADLESS
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                NLog.LogManager.GetLogger("SharedPersistent").Error(e, $"Failed to save config file {path}");
+            }
+#else
             catch (IOException e)
             {
                 System.Windows.Forms.MessageBox.Show($"Failed to save config file! \n {e.ToString()}", "Nexus Controller Already Running");
                 
             }
+#endif
         }
 
         public static SharedPersistent<T> Load(string path, bool saveIfNew = true)
@@ -104,8 +111,9 @@ namespace NexusAPI.Structures
                         config = new SharedPersistent<T>(path, (T)ser.Deserialize(f));
                     }
                 }
-                catch
+                catch (Exception e)
                 {
+                    NLog.LogManager.GetLogger("SharedPersistent").Error(e, $"Could not read {path}. Using default values instead.");
                     config = null;
                 }
             }

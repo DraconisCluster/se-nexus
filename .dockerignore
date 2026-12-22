@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies
+*
+!Directory.Build.props
+!Directory.Build.targets
+!NexusAPI
+!NGController
+!NGController.Headless
+**/bin
+**/obj

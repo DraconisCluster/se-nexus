@@ -11,7 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Windows.Media;
+using NGController.Logging;
 using System.Xml.Serialization;
 
 namespace NGController.Scripts
@@ -163,7 +163,7 @@ namespace NGController.Scripts
                 if (node is MethodDeclarationSyntax method)
                 {
                     //ValueText holds the method name
-                    Log.Info($"{method.Identifier.ValueText}(); - {method.Modifiers.Any(m => m.IsKind(SyntaxKind.OverrideKeyword))}", Brushes.DeepSkyBlue);
+                    Log.Info($"{method.Identifier.ValueText}(); - {method.Modifiers.Any(m => m.IsKind(SyntaxKind.OverrideKeyword))}", LogColor.DeepSkyBlue);
 
                     if(Enum.TryParse<ScriptType>(method.Identifier.ValueText, out ScriptType result))
                     {

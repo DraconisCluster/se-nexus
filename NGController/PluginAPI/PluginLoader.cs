@@ -4,7 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using Microsoft.Extensions.DependencyInjection;
 using System.Collections.Generic;
-using System.Windows.Media;
+using NGController.Logging;
 
 namespace NGController.PluginAPI
 {
@@ -41,7 +41,7 @@ namespace NGController.PluginAPI
 
         public void LoadAllPlugins(IServiceCollection services)
         {
-            log.Info($"Loading Plugins from: {PluginsPath}", Brushes.Orange);
+            log.Info($"Loading Plugins from: {PluginsPath}", LogColor.Orange);
             foreach (LoadedPlugin plugin in FindPlugins())
             {
                 if(plugin.TryLoadManifest() && plugin.TryLoad(services))

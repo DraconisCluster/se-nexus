@@ -2,7 +2,6 @@
 using NexusAPI.Messages;
 using System;
 using System.Collections.Generic;
-using System.Windows.Threading;
 using static NexusAPI.Messages.SunRotationMessage;
 using System.Threading.Tasks;
 
@@ -10,13 +9,15 @@ namespace NGController.SyncComponents
 {
     public class SunRotationSync : ControllerServiceAPI
     {
-        private DispatcherTimer Timer;
+        private IDisposable Timer;
         private static TimeSpan TickClockSpan = new TimeSpan(0, 0, 0, 1, 0);
         private static int GamesTimeSpawn = 0;
         private readonly ControllerConfigService _configs;
+        private readonly IControllerPlatform _platform;
 
-        public SunRotationSync(ControllerConfigService configs)
+        public SunRotationSync(ControllerConfigService configs, IControllerPlatform platform)
         {
+            _platform = platform;
             _configs = configs;
         }
 
@@ -24,18 +25,15 @@ namespace NGController.SyncComponents
         public override void StartNetworking()
         {
             //GamesTimeSpawn = 60 * 
-            Timer = new DispatcherTimer();
-            Timer.Interval = TickClockSpan;
-            Timer.Tick += Timer_Tick;
-            Timer.Start();
+            Timer = _platform.StartTimer(TickClockSpan, Timer_Tick);
         }
 
         public override Task StopService()
         {
-            Timer?.Stop();
+            Timer?.Dispose();
             return base.StopService();
         }
-        private void Timer_Tick(object sender, EventArgs e)
+        private void Timer_Tick()
         {
             List<SunTime> times = new List<SunTime>();
             foreach(var group in _configs.MainConfigs.ConfiguredSettings)

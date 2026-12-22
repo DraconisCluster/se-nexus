@@ -1,7 +1,9 @@
 ﻿using NGController.Services;
 using System;
-using System.Windows.Controls;
 using Microsoft.EntityFrameworkCore;
+#if !NEXUS_HEADLESS
+using System.Windows.Controls;
+#endif
 
 namespace NGController.PluginAPI
 {
@@ -14,7 +16,9 @@ namespace NGController.PluginAPI
 
 
         public virtual Version PluginVersion { get; set; }
+#if !NEXUS_HEADLESS
         public virtual UserControl UserControl { get; private set; }
+#endif
 
 
         protected virtual void OnSQLModelCreating(ModelBuilder modelBuilder)

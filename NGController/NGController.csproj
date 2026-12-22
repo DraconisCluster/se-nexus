@@ -97,7 +97,7 @@
 
 
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(OS)' == 'Windows_NT'">
     <Exec Command="if &quot;$(ConfigurationName)&quot; == &quot;Release&quot; (&#xD;&#xA;    if exist &quot;$(MSBuildProjectDirectory)\..\NexusRelease\Controller&quot; rd /s /q &quot;$(MSBuildProjectDirectory)\..\NexusRelease\Controller&quot;&#xD;&#xA;    mkdir &quot;$(MSBuildProjectDirectory)\..\NexusRelease\Controller\bin&quot; &amp;&amp; xcopy /e /y &quot;$(MSBuildProjectDirectory)\..\NGController\bin\Release\net8.0-windows8.0\&quot; &quot;$(MSBuildProjectDirectory)\..\NexusRelease\Controller\bin&quot;&#xD;&#xA;)" />
   </Target>
 

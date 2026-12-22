@@ -16,7 +16,7 @@ using NexusAPI.Messages;
 using Msg = NexusAPI.Networking.Msg;
 using System.Collections.Generic;
 using NGController.Utils;
-using System.Windows.Media;
+using NGController.Logging;
 
 namespace NGController.Discord.Commands
 {
@@ -384,7 +384,7 @@ namespace NGController.Discord.Commands
             sb.AppendLine("Econ Scanning:");
             HealthCheckUtils.CompareEconLists(allData.Values.ToList(), sb);
 
-            Log.Info(sb.ToString(), Brushes.Coral);
+            Log.Info(sb.ToString(), LogColor.Coral);
             await response.RespondAsync(builder.Build());
             await response.RespondWithFile(sb.ToString(), $"NexusIntegrity-{DateTime.Now.ToString("ddMMyy")}.log");
 

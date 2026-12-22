@@ -6,7 +6,7 @@ using NexusAPI.Utilities;
 using NLog;
 using System;
 using System.Threading.Tasks;
-using System.Windows.Media;
+using NGController.Logging;
 using NGController.SQL;
 using static NexusAPI.Messages.PlayerMetadataMessage;
 
@@ -44,7 +44,7 @@ namespace NGController.SyncComponents
                 }
 
 
-                log.Info($"Found {found.DisplayName} SQL entry! {found.PlayerData?.Length}", Brushes.DeepSkyBlue);
+                log.Info($"Found {found.DisplayName} SQL entry! {found.PlayerData?.Length}", LogColor.DeepSkyBlue);
 
 
 

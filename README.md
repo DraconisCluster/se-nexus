@@ -10,12 +10,13 @@ Official releases are built and published by [GitHub Actions](.github/workflows/
 
 - **NGPlugin** - Torch plugin that provides Nexus server features and game integration.
 - **NGController** - Windows desktop controller for managing servers, configuration, scripts, and Discord integration.
+- **NGController.Headless** - The controller without a UI, for Linux and Docker. It compiles the same service sources as NGController.
 - **NexusAPI** - Shared models, messages, and networking code used by the controller and plugin.
 - **NexusScriptAPI** - API for scripts that integrate with Nexus.
 
 ## Requirements
 
-- Windows
+- Windows (the headless controller also builds and runs on Linux and macOS)
 - Visual Studio 2022 with the .NET desktop and ASP.NET workloads, or the matching .NET SDKs and targeting packs
 - .NET 8 SDK for the controller, web controller, and tests
 - .NET Framework 4.8.1 Developer Pack for the Torch plugin
@@ -45,6 +46,44 @@ dotnet build NGController.Web\NGController.Web.csproj
 ```
 
 Build **NGPlugin** from Visual Studio after completing setup and restoring NuGet packages. Its project references assemblies from the local Torch installation.
+
+## Linux and Docker
+
+**NGController.Headless** runs the same networking, config, save, script, database and Discord services as the desktop controller. It has no UI, so there is no dashboard, config editor, save import or auto-update. The game servers themselves still run Torch on Windows; point them at the address of the machine running the controller.
+
+### Docker
+
+Create a data folder and a `.env` file next to `docker-compose.yml`:
+
+```sh
+mkdir data
+echo "POSTGRES_PASSWORD=choose-a-password" > .env
+echo "NEXUS_UID=$(id -u)" >> .env
+echo "NEXUS_GID=$(id -g)" >> .env
+docker compose up -d --build
+docker compose logs -f controller
+```
+
+This starts the controller and PostgreSQL. Ports 3100 and 3101 are published on every network interface, and Docker can bypass host firewalls such as ufw. Only game servers should be able to reach them. Turn on network encryption if the traffic crosses an untrusted network.
+
+### Without Docker
+
+Needs the .NET 8 SDK to build and the .NET 8 runtime to run.
+
+```sh
+dotnet publish NGController.Headless/NGController.Headless.csproj -c Release -o nexus/bin
+dotnet nexus/bin/NGController.dll
+```
+
+Data goes in the folder above the binaries (`nexus` here), or in `NEXUS_DATA_DIR` if that is set. Stop the controller with Ctrl+C or SIGTERM.
+
+### Configuration
+
+The data folder has the same layout as the desktop controller: `Configs`, `WorldSaves`, `Scripts`, `Prefabs`, `Plugins` and `Logs`. To set up clusters, servers and sectors, configure them in the desktop controller and copy its `Configs` folder over. Copy `WorldSaves` too when moving an existing controller. You can also edit the files in `Configs` by hand. Stop the controller before changing files and start it again afterwards; it reads them only at startup.
+
+These environment variables replace the database settings in `NexusControlConfig.cfg`, and are saved to it: `NEXUS_SQL_HOST`, `NEXUS_SQL_PORT`, `NEXUS_SQL_DATABASE`, `NEXUS_SQL_USERNAME`, `NEXUS_SQL_PASSWORD`.
+
+Controller plugins that use WPF do not load here.
 
 ## Continuous integration
 
@@ -91,6 +130,12 @@ The sync group checks cover configs, per-group saves, backups and replay queues,
 
 ```powershell
 dotnet run --project Tests\SyncGroupChecks\SyncGroupChecks.csproj -- "$env:TEMP\NexusSyncGroupChecks"
+```
+
+The headless checks run on Linux, macOS and Windows. They start the headless controller with a temporary data folder and talk to it as a game server would, without a database or Discord:
+
+```sh
+dotnet run --project Tests/HeadlessChecks/HeadlessChecks.csproj
 ```
 
 ## License

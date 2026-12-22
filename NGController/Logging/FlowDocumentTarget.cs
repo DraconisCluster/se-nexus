@@ -134,7 +134,12 @@ namespace NGController.Logging
             if (logEvent.Parameters != null && logEvent.Parameters.Length > 0)
             {
                 object firstArg = logEvent.Parameters[0];
-                if (firstArg is Color logColor)
+                if (firstArg is LogColor lineColor)
+                {
+                    color = new SolidColorBrush(Color.FromRgb(lineColor.R, lineColor.G, lineColor.B));
+                    return true;
+                }
+                else if (firstArg is Color logColor)
                 {
                     color = new SolidColorBrush(logColor);
                     return true;

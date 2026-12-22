@@ -16,6 +16,8 @@ Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "NexusAPI", "NexusAPI\NexusA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NGController.Web", "NGController.Web\NGController.Web.csproj", "{3157E936-D01F-4E77-9B43-485F2A43D7C2}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NGController.Headless", "NGController.Headless\NGController.Headless.csproj", "{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SeamlessClient", "SeamlessClient\SeamlessClient.csproj", "{883B492D-823E-4CC3-BD35-07FEF06F8359}"
 EndProject
 Global
@@ -76,6 +78,18 @@ Global
 		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x64.Build.0 = Release|Any CPU
 		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x86.ActiveCfg = Release|Any CPU
 		{883B492D-823E-4CC3-BD35-07FEF06F8359}.Release|x86.Build.0 = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|x64.Build.0 = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Debug|x86.Build.0 = Debug|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|x64.ActiveCfg = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|x64.Build.0 = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|x86.ActiveCfg = Release|Any CPU
+		{5B0C2F4E-7D51-4C0B-9E57-3A1F6D2B8C94}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -85,6 +99,7 @@ Global
 	EndGlobalSection
 	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 		NexusAPI\NexusAPI.projitems*{3157e936-d01f-4e77-9b43-485f2a43d7c2}*SharedItemsImports = 5
+		NexusAPI\NexusAPI.projitems*{5b0c2f4e-7d51-4c0b-9e57-3a1f6d2b8c94}*SharedItemsImports = 5
 		NexusAPI\NexusAPI.projitems*{9bff7b79-d5ce-483d-bf0d-4439c7e24a30}*SharedItemsImports = 4
 		NexusAPI\NexusAPI.projitems*{d8833593-4339-4993-bd74-25ad8e084b23}*SharedItemsImports = 13
 		NexusAPI\NexusAPI.projitems*{fc056e84-a20b-420d-ace4-ec97fec8e125}*SharedItemsImports = 5

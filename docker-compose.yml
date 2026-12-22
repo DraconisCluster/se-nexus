@@ -1,0 +1,38 @@
+# Headless controller with its database. See "Linux and Docker" in README.md.
+services:
+  controller:
+    build: .
+    image: nexus-controller
+    restart: unless-stopped
+    # Owner of ./data on the host, so you can edit the configs there
+    user: "${NEXUS_UID:-1000}:${NEXUS_GID:-1000}"
+    environment:
+      NEXUS_SQL_HOST: postgres
+      NEXUS_SQL_PORT: "5432"
+      NEXUS_SQL_USERNAME: postgres
+      NEXUS_SQL_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      TZ: ${TZ:-UTC}
+    ports:
+      - "3100:3100"
+      - "3101:3101"
+    volumes:
+      - ./data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres:

@@ -3,7 +3,6 @@ using NexusAPI.Messages;
 using NexusAPI.Structures;
 using System;
 using System.Collections.Generic;
-using System.Windows.Media;
 
 namespace NGController.Models
 {
@@ -30,8 +29,9 @@ namespace NGController.Models
         public double _ping;
         public double ping { get => _ping; set => SetValue(ref _ping, value); }
 
-        public SolidColorBrush _ServerStatusColor;
-        public SolidColorBrush ServerStatusColor { get => _ServerStatusColor; set => SetValue(ref _ServerStatusColor, value); }
+        public string _ServerStatusColor;
+        /// <summary>Hex color of the status badge. A string so the model does not depend on WPF; the binding converts it.</summary>
+        public string ServerStatusColor { get => _ServerStatusColor; set => SetValue(ref _ServerStatusColor, value); }
 
         public Queue<double> previousPings = new Queue<double>();
 
@@ -206,7 +206,7 @@ namespace NGController.Models
 
         private void SetColor(string Color)
         {
-            ServerStatusColor = new SolidColorBrush((Color)ColorConverter.ConvertFromString(Color));
+            ServerStatusColor = Color;
         }
 
 

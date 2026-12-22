@@ -57,7 +57,8 @@ namespace NexusAPI.Networking
                 subscriber
             };
 
-            poller.RunAsync();
+            // A background thread: this poller is never stopped, and a foreground thread would keep the process alive on exit
+            poller.RunAsync("NexusSubscriber", true);
 
 
         }
