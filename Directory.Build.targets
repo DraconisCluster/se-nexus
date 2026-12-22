@@ -3,5 +3,8 @@
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'SeamlessClient'">
     <OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\</OutputPath>
     <OutDir>$(OutputPath)</OutDir>
+    <!-- Projects that reference SeamlessClient find the DLL through TargetPath, which was already set from the original OutputPath. -->
+    <TargetDir>$(OutDir)</TargetDir>
+    <TargetPath>$(TargetDir)$(TargetFileName)</TargetPath>
   </PropertyGroup>
 </Project>
