@@ -2,13 +2,14 @@
 
 [![Build](https://github.com/SE-Nexus/NexusGlobal/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/SE-Nexus/NexusGlobal/actions/workflows/build.yml)
 
-NexusGlobal is a server-side toolkit for Space Engineers communities running Torch. It includes a Torch plugin, desktop controller, web-based controller, and shared APIs for configuration, networking, and scripts.
+NexusGlobal is a server-side toolkit for Space Engineers communities running Torch or Magnetar. It includes a server plugin for each, desktop controller, web-based controller, and shared APIs for configuration, networking, and scripts.
 
 Official releases are built and published by [GitHub Actions](.github/workflows/build.yml): the plugin to [torchapi.com](https://torchapi.com) and the controller to the Nexus release server. See [Continuous integration](#continuous-integration).
 
 ## Projects
 
 - **NGPlugin** - Torch plugin that provides Nexus server features and game integration.
+- **NgPlugin.Magnetar** - The same plugin for the Magnetar server loader. See its [README](NgPlugin.Magnetar/README.md).
 - **NGController** - Windows desktop controller for managing servers, configuration, scripts, and Discord integration.
 - **NexusAPI** - Shared models, messages, and networking code used by the controller and plugin.
 - **NexusScriptAPI** - API for scripts that integrate with Nexus.
@@ -45,6 +46,8 @@ dotnet build NGController.Web\NGController.Web.csproj
 ```
 
 Build **NGPlugin** from Visual Studio after completing setup and restoring NuGet packages. Its project references assemblies from the local Torch installation.
+
+**NgPlugin.Magnetar** is not part of the solution build, because it also needs a file from Magnetar. See its [README](NgPlugin.Magnetar/README.md#build).
 
 ## Continuous integration
 

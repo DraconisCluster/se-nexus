@@ -11,7 +11,6 @@ using VRage.Game.Components;
 using Sandbox.Game.Entities.Character;
 using VRage.Game.Entity;
 using Sandbox.Game.Multiplayer;
-using Torch.Mod.Messages;
 using NGPlugin.Config;
 using NGPlugin.BoundarySystem.Sectors;
 using NexusAPI.Utilities;
@@ -415,8 +414,6 @@ namespace NGPlugin.BoundarySystem
 
         }
 
-
-        private static Dictionary<ulong, DrawDebug> keyValuePairs = new Dictionary<ulong, DrawDebug>();
 
         private void UpdatePlayerHuds()
         {

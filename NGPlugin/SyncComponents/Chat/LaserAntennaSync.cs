@@ -203,7 +203,7 @@ namespace NGPlugin.SyncComponents.Chat
         [PatchPostfix]
         [PatchAttribute(typeof(MySignalSenderEntityComponent), "SendSignal")]
 
-        private static void SendSignal_Prefix(MySignalSenderEntityComponent __instance, int channelId)
+        private static void SendSignal_Prefix(MySignalSenderEntityComponent __instance, int? channelId)
         {
             //The channelid is not what you would expect?? it comes in weird like the origin method modifies it. However i can get the channelprovider and get the signal directly
 
