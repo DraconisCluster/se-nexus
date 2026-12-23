@@ -31,6 +31,20 @@ New-Item -ItemType Directory -Force $TorchDir | Out-Null
 $TorchDir = (Resolve-Path $TorchDir).Path
 $tempDir = if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }
 
+# Builds of other repositories on this machine use the same SteamCMD and dedicated server. They hold this file
+# while they build. It is released when this step ends.
+$lockFile = Join-Path (Split-Path $TorchDir -Parent) 'in-use.lock'
+$giveUp = (Get-Date).AddHours(1)
+$lock = $null
+while (-not $lock) {
+    try { $lock = [IO.File]::Open($lockFile, 'OpenOrCreate', 'ReadWrite', 'None') }
+    catch [IO.IOException] {
+        if ((Get-Date) -gt $giveUp) { throw }
+        Write-Host "Another build is using $lockFile. Waiting."
+        Start-Sleep 10
+    }
+}
+
 # ---------------- Torch ----------------
 $torchExe = Join-Path $TorchDir 'Torch.Server.exe'
 $installedTorch = $null
