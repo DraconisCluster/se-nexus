@@ -218,6 +218,7 @@
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>									
                                 </Grid.RowDefinitions>
 
                                 <!--  Game Players   -->
@@ -376,6 +377,27 @@
                                     </Grid>
                                 </ui:CardExpander>
 
+                                <!--  Game PvP   -->
+                                <ui:CardExpander x:Name="PvPExpander" Margin="3" Icon="{ui:SymbolIcon Shield20}" Grid.Row="7">
+                                    <HeaderedContentControl.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock FontSize="13" FontWeight="Medium" Text="PvP" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextFillColorTertiaryBrush}" Text="Player vs Player" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </HeaderedContentControl.Header>
+                                    <Grid x:Name="PvPGrid" Margin="3" DataContext="{Binding ViewModel.SelectedConfigGroup.GameSettings}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="250"/>
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                    </Grid>
+                                </ui:CardExpander>
 
                             </Grid>
                         </ScrollViewer>

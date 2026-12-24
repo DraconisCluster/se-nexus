@@ -47,6 +47,7 @@ namespace NGController.Views.Pages
             int NPCRow = 0;
             int TrashRow = 0;
             int MiscRow = 0;
+            int PvPRow = 0;
 
             foreach (var property in typeof(GameSessionSettings).GetProperties().OrderBy(x => x.GetCustomAttribute<Display>()?.Name))
             {
@@ -181,6 +182,21 @@ namespace NGController.Views.Pages
 
                     MiscRow++;
                 }
+                else if (categoryAtt.category == "PvP")
+                {
+                    PvPGrid.RowDefinitions.Add(r);
+                    PvPGrid.Children.Add(label);
+                    PvPGrid.Children.Add(element);
+                    allElements.Add(new GameSettingElement(label.Content.ToString().Trim(':'), r, PvPExpander));
+
+                    Grid.SetRow(label, PvPRow);
+                    Grid.SetColumn(label, 0);
+
+                    Grid.SetRow(element, PvPRow);
+                    Grid.SetColumn(element, 1);
+
+                    PvPRow++;
+				}	
                 #endregion
 
 
@@ -357,6 +373,7 @@ namespace NGController.Views.Pages
                 NPCExpander.Visibility = Visibility.Visible;
                 TrashRemovalExpander.Visibility = Visibility.Visible;
                 MiscExpander.Visibility = Visibility.Visible;
+                PvPExpander.Visibility = Visibility.Visible;
 
                 MultipliersExpander.IsExpanded = false;
                 PlayersExpander.IsExpanded = false;
@@ -365,6 +382,7 @@ namespace NGController.Views.Pages
                 NPCExpander.IsExpanded = false;
                 TrashRemovalExpander.IsExpanded = false;
                 MiscExpander.IsExpanded = false;
+                PvPExpander.IsExpanded = false;				
 
                 ResetGrid();
                 return;
@@ -377,6 +395,7 @@ namespace NGController.Views.Pages
             NPCExpander.Visibility = Visibility.Collapsed;
             TrashRemovalExpander.Visibility = Visibility.Collapsed;
             MiscExpander.Visibility = Visibility.Collapsed;
+            PvPExpander.Visibility = Visibility.Collapsed;
 
             SearchGrid(searching);
 
