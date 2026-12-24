@@ -5,8 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.ComponentModel;
-using Wpf.Ui;
-using Wpf.Ui.Controls;
 
 namespace NGController.Services
 {
@@ -23,7 +21,7 @@ namespace NGController.Services
         /* Main Discord Configs */
         public BaseDiscordConfig DiscordConfigs => _DiscordAppConfigs?.Data;
         private SharedPersistent<BaseDiscordConfig> _DiscordAppConfigs;
-        private ISnackbarService SnackBar;
+        private readonly IControllerPlatform _platform;
 
 
         public static string ApplicationLocation => App.ApplicationLocation;
@@ -33,13 +31,13 @@ namespace NGController.Services
 
 
 
-        public ControllerConfigService(ISnackbarService snackBar)
+        public ControllerConfigService(IControllerPlatform platform)
         {
             Directory.CreateDirectory(PlayerDataStoragePath);
             Directory.CreateDirectory(ConfigStoragePath);
             Directory.CreateDirectory(ScriptsFolder);
 
-            SnackBar = snackBar;
+            _platform = platform;
             _LocalAppConfigs = SharedPersistent<BaseConfig>.Load(Path.Combine(ConfigStoragePath, $"NexusControlConfig.cfg"));
             Current = MainConfigs;
             _DiscordAppConfigs = SharedPersistent<BaseDiscordConfig>.Load(Path.Combine(ConfigStoragePath, "DiscordConfig.cfg"));
@@ -55,7 +53,7 @@ namespace NGController.Services
                 if (!string.IsNullOrEmpty(error))
                 {
                     // Handle the validation error (e.g., display a message)
-                    SnackBar.Show("Config Error", error, ControlAppearance.Danger, new SymbolIcon(SymbolRegular.ErrorCircleSettings20), TimeSpan.FromSeconds(10));
+                    _platform.ShowError("Config Error", error);
                 }
             }
         }

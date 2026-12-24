@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using NLog;
 using NGController.Services;
-using System.Windows.Media;
+using NGController.Logging;
 
 namespace NGController.SQL
 {
@@ -84,7 +84,7 @@ namespace NGController.SQL
                 var foundKeyAtt = property.GetCustomAttributes(typeof(KeyAttribute), true).FirstOrDefault() as KeyAttribute;
                 
                 if(ControllerConfigService.Current.DebugMode) 
-                    Log.Info($"SQL Type {dataType} - {columnName} : {foundKeyAtt != null}", Brushes.Orange);
+                    Log.Info($"SQL Type {dataType} - {columnName} : {foundKeyAtt != null}", LogColor.Orange);
 
 
                 if (foundKeyAtt != null)
@@ -111,7 +111,7 @@ namespace NGController.SQL
             createTableSql += ")";
 
             if (ControllerConfigService.Current.DebugMode)
-                Log.Info(createTableSql, Brushes.DeepSkyBlue);
+                Log.Info(createTableSql, LogColor.DeepSkyBlue);
 
             return createTableSql;
         }

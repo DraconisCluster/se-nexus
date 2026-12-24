@@ -46,7 +46,7 @@ internal static class Program
         BaseConfig config = CreateConfig();
         ControllerConfigService configService = CreateConfigService(config, Path.Combine(output, "TestConfig.cfg"));
         var groups = new SyncGroupService(configService);
-        var online = new OnlineServerSync(configService, null!);
+        var online = new OnlineServerSync(configService, null!, null!);
         SaveSync saves = CreateSaveSync(configService, online, groups, Path.Combine(output, Guid.NewGuid().ToString()));
 
         CheckControllerSaves(saves, online);

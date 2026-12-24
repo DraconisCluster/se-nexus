@@ -19,12 +19,12 @@
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ClusterData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ConfigGroupData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\GateData.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)configapi\LobbyData.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\LobbyData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ModItemData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\PluginItemData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\SectorData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\SectorShapeEnum.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)configapi\SectorBorderTexture.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\SectorBorderTexture.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerData.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerNet.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)ConfigAPI\ServerType.cs" />
@@ -67,7 +67,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Structures\BlockLimits.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Structures\DirectMsgType.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Structures\GameSessionSettings.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)structures\LimitBlocksByOptionEnum.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Structures\LimitBlocksByOptionEnum.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Structures\MessageTypes.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Structures\MyBlockLimitsEnabledEnum.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Structures\MyEnvironmentHostilityEnum.cs" />
@@ -79,7 +79,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Structures\SharedViewModel.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Utilities\Extensions.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Utilities\NetUtils.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)utilities\SerializableDictionary.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Utilities\SerializableDictionary.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Utilities\TreeNode.cs" />
   </ItemGroup>
 </Project>

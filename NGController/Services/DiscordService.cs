@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using NGController.Discord;
 using System.Text.RegularExpressions;
 using NGController.Discord.Commands;
-using System.Windows.Media;
+using NGController.Logging;
 
 namespace NGController.Services
 {
@@ -103,7 +103,7 @@ namespace NGController.Services
                     previousPlayers = 0;
                     previousPlayers = 0;
 
-                    Log.Info("Stopping the Discord Service...", Brushes.DeepSkyBlue);
+                    Log.Info("Stopping the Discord Service...", LogColor.DeepSkyBlue);
 
                     await dClient.StopAsync();
                 }
@@ -126,7 +126,7 @@ namespace NGController.Services
 
 
                         await dClient.StartAsync();
-                        Log.Info("Starting Discord Services...", Brushes.DeepSkyBlue);
+                        Log.Info("Starting Discord Services...", LogColor.DeepSkyBlue);
 
                     }
                     catch (Exception ex)
@@ -275,7 +275,7 @@ namespace NGController.Services
                     break;
 
                 default:
-                    Log.Info($"{arg.Message}", Brushes.DeepSkyBlue);
+                    Log.Info($"{arg.Message}", LogColor.DeepSkyBlue);
                     break;
             }
 

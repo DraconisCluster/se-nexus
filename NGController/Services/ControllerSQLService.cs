@@ -8,7 +8,7 @@ using Npgsql;
 using System;
 using System.Net.Sockets;
 using System.Threading.Tasks;
-using System.Windows.Media;
+using NGController.Logging;
 using NGController.SQL.Migrations;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -73,7 +73,7 @@ namespace NGController.Services
                     await sql.SaveChangesAsync();
                 }
 
-                Log.Info($"SQL postgres Service Started!", Brushes.DeepSkyBlue);
+                Log.Info($"SQL postgres Service Started!", LogColor.DeepSkyBlue);
                 IsConnected = true;
                 return true;
             }

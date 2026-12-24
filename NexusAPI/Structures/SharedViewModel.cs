@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+#if !NEXUS_HEADLESS
 using System.Windows.Threading;
+#endif
 using System.Xml.Serialization;
 
 namespace NexusAPI.Structures
@@ -48,6 +50,7 @@ namespace NexusAPI.Structures
             if (collectionChanged != null)
                 foreach (NotifyCollectionChangedEventHandler nh in collectionChanged.GetInvocationList())
                 {
+#if !NEXUS_HEADLESS
                     var dispObj = nh.Target as DispatcherObject;
 
                     var dispatcher = dispObj?.Dispatcher;
@@ -58,6 +61,7 @@ namespace NexusAPI.Structures
                             DispatcherPriority.DataBind);
                         continue;
                     }
+#endif
 
                     nh.Invoke(this, e);
                 }

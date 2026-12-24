@@ -12,7 +12,6 @@ using NLog;
 using NexusAPI.Messages;
 using NGController.Models;
 using NexusAPI.Utilities;
-using System.Windows.Threading;
 
 namespace NGController.SyncComponents
 {
@@ -23,14 +22,18 @@ namespace NGController.SyncComponents
         private static Logger log = LogManager.GetCurrentClassLogger();
         private ConcurrentQueue<OnlineServerModel> incomingServerQueue = new ConcurrentQueue<OnlineServerModel>();
 
-        // Owned here; the dashboard view model shows this same collection. Only changed on the UI thread (DispatcherTimer below).
+        // Owned here; the dashboard view model shows this same collection. Only changed by the platform
+        // timer below, which in the WPF app runs on the UI thread, and always under _serversLock.
         public ObservableCollection<OnlineServerModel> onlineServers { get; } = new ObservableCollection<OnlineServerModel>();
+        private readonly object _serversLock = new object();
         public List<ulong> OnlinePlayers { get; private set; } = new List<ulong>();
         private readonly ControllerConfigService _localConfigs;
         private readonly DiscordService _discord;
+        private readonly IControllerPlatform _platform;
 
-        public OnlineServerSync(ControllerConfigService localConfigs, DiscordService discord)
+        public OnlineServerSync(ControllerConfigService localConfigs, DiscordService discord, IControllerPlatform platform)
         {
+            _platform = platform;
             _localConfigs = localConfigs;
             _discord = discord;
         }
@@ -41,19 +44,16 @@ namespace NGController.SyncComponents
             heartbeatTimer.AutoReset = false;
             heartbeatTimer.Start();
 
-            DispatcherTimer timer = new DispatcherTimer();
-            timer.Tick += Timer_Tick;
-            timer.Interval = TimeSpan.FromSeconds(1);
-            timer.Start();
-
+            _platform.StartTimer(TimeSpan.FromSeconds(1), Timer_Tick);
 
             log.Info("Starting HeartBeatSync!");
             NetSubscriber.TrySubscribe(NexusAPI.Structures.MessageType.HeartBeatRequest, HeartBeatRequest);
         }
 
-        private void Timer_Tick(object sender, EventArgs e)
+        private void Timer_Tick()
         {
-            CompareServerChanges();
+            lock (_serversLock)
+                CompareServerChanges();
 
         }
 
@@ -66,8 +66,11 @@ namespace NGController.SyncComponents
 
             HeartBeatRequest req = new HeartBeatRequest();
             req.sentTime = DateTime.UtcNow;
-            req.onlineServers = onlineServers.Select(x => x.Serializable).ToList();
-            req.allOnlinePlayers = GetCombinedPlayers();
+            lock (_serversLock)
+            {
+                req.onlineServers = onlineServers.Select(x => x.Serializable).ToList();
+                req.allOnlinePlayers = GetCombinedPlayers();
+            }
             req.Publish(MessageType.HeartBeatRequest, 0);
 
             UpdateStatus();
@@ -168,15 +171,11 @@ namespace NGController.SyncComponents
 
             var received = DateTime.UtcNow;
 
-            System.Windows.Application.Current.Dispatcher.Invoke(new Action(() =>
-            {
-                OnlineServerModel serverModel = new OnlineServerModel(data);
-                serverModel.ServerId = msg.fromServer;
-                serverModel.receivedTime = received;
-                incomingServerQueue.Enqueue(serverModel);
-            }));
-
             //Enqueue latest server ping
+            OnlineServerModel serverModel = new OnlineServerModel(data);
+            serverModel.ServerId = msg.fromServer;
+            serverModel.receivedTime = received;
+            incomingServerQueue.Enqueue(serverModel);
            
         }
 

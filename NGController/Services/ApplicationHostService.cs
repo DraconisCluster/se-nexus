@@ -6,9 +6,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Windows;
 using NGController.Utils;
+#if !NEXUS_HEADLESS
+using System.Windows;
 using Wpf.Ui;
+#endif
 
 namespace NGController.Services
 {
@@ -22,7 +24,9 @@ namespace NGController.Services
 
         private readonly IServiceProvider _serviceProvider;
         private IReadOnlyList<ControllerServiceAPI> _services = Array.Empty<ControllerServiceAPI>();
+#if !NEXUS_HEADLESS
         private INavigationWindow _navigationWindow;
+#endif
 
         public ApplicationHostService(IServiceProvider serviceProvider)
         {
@@ -47,11 +51,13 @@ namespace NGController.Services
             foreach (ControllerServiceAPI service in _services)
                 _ = RunAndLogAsync(service, s => s.StartService(), "start");
 
+#if !NEXUS_HEADLESS
             if (App.RunGUI && !Application.Current.Windows.OfType<Views.Windows.MainWindow>().Any())
             {
                 _navigationWindow = _serviceProvider.GetRequiredService<INavigationWindow>();
                 _navigationWindow.ShowWindow();
             }
+#endif
 
             return Task.CompletedTask;
         }

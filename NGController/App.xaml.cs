@@ -8,17 +8,14 @@ using System.Reflection;
 using System.Windows;
 using System.Windows.Threading;
 using System.Text;
-using Discord.WebSocket;
 using NGController.PluginAPI;
 using NLog.Config;
-using NGController.SyncComponents;
 using System.Threading;
 using System.Threading.Tasks;
 using Wpf.Ui;
 using NGController.ViewModels.NexusSetup;
 using NGController.Views.Pages.NexusSetup;
 using NGController.Views.Pages.DiscordPages;
-using System.Net.Http;
 using NGController.ViewModels;
 using NGController.ViewModels.Discord;
 using NLog;
@@ -265,24 +262,13 @@ namespace NGController
         // The WPF app never creates a DI scope, so every service, window and page is a singleton.
         private static void LoadServices(HostBuilderContext context, IServiceCollection services)
         {
-            // App Host
-            services.AddHostedService<ApplicationHostService>();
-            services.AddSingleton<HttpClient>();
+            services.AddControllerCore();
+            services.AddSingleton<IControllerPlatform, WpfPlatform>();
 
-            services.AddSingleton(DiscordService.getDiscordConfigs());
-            services.AddSingleton<DiscordSocketClient>(); //Not mine
             services.AddSingleton<ISnackbarService, SnackbarService>();
 
             services.AddSingleton<AutoUpdateService>();
             services.AddSingleton<ISteamService, SteamService>();
-
-            /* CONTROLLER SERVICES: started in this order, stopped in reverse */
-
-            services.AddControllerService<ControllerConfigService>();
-            services.AddControllerService<ControllerSQLService>();
-            services.AddControllerService<DiscordService>();
-            services.AddControllerService<NexusService>();
-            services.AddControllerService<ScriptService>();
 
             //Nexus Setup
             services.AddSingleton<ClusterSetupViewModel>();
@@ -305,20 +291,6 @@ namespace NGController
             services.AddSingleton<DiscordLinkPage>();
             services.AddSingleton<FactionDiscordViewModel>();
             services.AddSingleton<FactionDiscordPage>();
-
-
-            /* NEXUS SYNC SERVICES */
-
-            services.AddSingleton<SyncGroupService>();
-            services.AddControllerService<ChatSync>();
-            services.AddControllerService<CommandSync>();
-            services.AddControllerService<ConfigSync>();
-            services.AddControllerService<OnlineServerSync>();
-            services.AddControllerService<PlayerEvents>();
-            services.AddControllerService<PlayerMetaData>();
-            services.AddControllerService<PlayerTransportSync>();
-            services.AddControllerService<SaveSync>();
-            services.AddControllerService<SunRotationSync>();
 
 
             // Page resolver service
