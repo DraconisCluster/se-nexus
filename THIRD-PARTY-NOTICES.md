@@ -2,7 +2,7 @@
 
 Nexus includes or depends on the third-party components below. Each is under its own license, not the Nexus [LICENSE](LICENSE). The full license texts are linked. When you redistribute Nexus binaries, include this file.
 
-Space Engineers, Torch, and their assemblies are not included in this repository or in Nexus releases.
+Space Engineers, Torch, Magnetar, and their assemblies are not included in this repository or in Nexus releases.
 
 ## NGPlugin (Torch plugin)
 
@@ -16,6 +16,17 @@ Space Engineers, Torch, and their assemblies are not included in this repository
 | protobuf-net | Apache-2.0 | https://github.com/protobuf-net/protobuf-net |
 | Microsoft.CodeAnalysis (Roslyn) | MIT | https://github.com/dotnet/roslyn |
 | Microsoft.Extensions.DependencyInjection, System.* packages | MIT | https://github.com/dotnet/runtime |
+
+## NgPlugin.Magnetar (Magnetar plugin)
+
+| Component | License | Source |
+| --- | --- | --- |
+| SeamlessClient (message and utility code) | MIT | https://github.com/Casimir255/SeamlessClient |
+| Torch (message format of Torch.Mod) | Apache-2.0 | https://github.com/TorchAPI/Torch |
+| NetMQ | LGPL-3.0 | https://github.com/zeromq/netmq |
+| AsyncIO | MPL-2.0 | https://github.com/somdoron/AsyncIO |
+| NaCl.Net | MPL-2.0 | https://github.com/somdoron/nacl.net |
+| Microsoft.Extensions.*, Microsoft.Bcl.*, System.* packages | MIT | https://github.com/dotnet |
 
 ## NGController (desktop controller)
 

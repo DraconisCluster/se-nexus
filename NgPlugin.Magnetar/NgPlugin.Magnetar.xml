@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <Id>28a12184-0422-43ba-a6e6-2e228611cca6</Id>
+  <FriendlyName>Nexus Global</FriendlyName>
+  <Author>Nexus</Author>
+  <Tooltip>Links servers into a Nexus cluster</Tooltip>
+  <Description>Nexus for Magnetar. Connects this server to a Nexus controller, together with other Magnetar or Torch servers.</Description>
+</PluginData>

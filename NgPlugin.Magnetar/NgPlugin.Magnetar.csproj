@@ -1,0 +1,132 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Nexus for the Magnetar server loader. The sync code is not copied: it is compiled from ..\NGPlugin and ..\NexusAPI,
+    so the Torch and Magnetar plugins always speak the same protocol. Only the files in this folder are specific to
+    Magnetar. See README.md.
+  -->
+  <PropertyGroup>
+    <!-- net48 for MagnetarLegacy (Windows), net10.0 for MagnetarInterim (Windows and Linux) -->
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+    <AssemblyName>NgPlugin.Magnetar</AssemblyName>
+    <RootNamespace>NGPlugin</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DefineConstants>$(DefineConstants);MAGNETAR</DefineConstants>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>pdbonly</DebugType>
+    <!-- MSB3270, MSB3277: the game assemblies are x64 and carry their own versions of some System packages -->
+    <NoWarn>$(NoWarn);MSB3270;MSB3277;NU1701;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <!-- Same version as the Torch plugin -->
+  <PropertyGroup>
+    <NexusManifest>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../NGPlugin/manifest.xml'))</NexusManifest>
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($(NexusManifest), `(?&lt;=&lt;Version&gt;v?)[0-9.]+`))</Version>
+  </PropertyGroup>
+
+  <!--
+    DS64: the DedicatedServer64 folder. Defaults to the one in the TorchBinaries junction made by the setup script.
+    PluginSdkDll: PluginSdk.dll, from Magnetar's Libraries folder. Set it, or set Magnetar to the Magnetar folder.
+    Pass them with -p: or put them in NgPlugin.Magnetar.csproj.user.
+  -->
+  <PropertyGroup>
+    <DS64 Condition="'$(DS64)' == ''">$(MSBuildThisFileDirectory)../TorchBinaries/DedicatedServer64</DS64>
+    <PluginSdkDll Condition="'$(PluginSdkDll)' == '' And '$(Magnetar)' != '' And '$(TargetFramework)' == 'net48'">$(Magnetar)/Libraries/MagnetarLegacy/PluginSdk.dll</PluginSdkDll>
+    <PluginSdkDll Condition="'$(PluginSdkDll)' == '' And '$(Magnetar)' != ''">$(Magnetar)/Libraries/MagnetarInterim/PluginSdk.dll</PluginSdkDll>
+  </PropertyGroup>
+
+  <Target Name="CheckServerReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(DS64)/Sandbox.Game.dll')" Text="Sandbox.Game.dll was not found in '$(DS64)'. Run the setup script, or set DS64 to the DedicatedServer64 folder." />
+    <Error Condition="!Exists('$(PluginSdkDll)')" Text="PluginSdk.dll was not found at '$(PluginSdkDll)'. Set Magnetar to the Magnetar folder, or PluginSdkDll to the file." />
+  </Target>
+
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="bin/**;obj/**" />
+    <None Include="NgPlugin.Magnetar.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="README.md" />
+  </ItemGroup>
+
+  <!-- .NET Framework has the real brushes -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Compile Remove="Compat/WpfShims.cs" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <!-- Shared with the Torch plugin. *.Torch.cs files and the ones listed here are its Torch-only parts. -->
+  <ItemGroup>
+    <Compile Include="../NGPlugin/**/*.cs"
+             Exclude="../NGPlugin/bin/**;../NGPlugin/obj/**;../NGPlugin/**/*.Torch.cs;../NGPlugin/Main.cs;../NGPlugin/UI/**;../NGPlugin/GameFixes/TorchFlowDocument.cs"
+             LinkBase="NGPlugin" />
+    <Compile Include="../NexusAPI/**/*.cs" Exclude="../NexusAPI/bin/**;../NexusAPI/obj/**" LinkBase="NexusAPI" />
+    <Compile Include="../SeamlessClient/Messages/*.cs;../SeamlessClient/Utilities/MessageUtils.cs;../SeamlessClient/Utilities/PatchUtils.cs;../SeamlessClient/Utilities/ComponentBase.cs" LinkBase="SeamlessClient" />
+  </ItemGroup>
+
+  <!-- Clients need at least the version of the SeamlessClient submodule to switch seamlessly. See Compat/Seamless.cs. -->
+  <PropertyGroup>
+    <SeamlessInfo>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../SeamlessClient/Properties/AssemblyInfo.cs'))</SeamlessInfo>
+    <SeamlessVersion>$([System.Text.RegularExpressions.Regex]::Match($(SeamlessInfo), `(?m)(?&lt;=^\[assembly: AssemblyVersion\(")[0-9.]+`))</SeamlessVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="SeamlessVersion" Value="$(SeamlessVersion)" />
+  </ItemGroup>
+
+  <!-- Shipped next to the plugin -->
+  <ItemGroup>
+    <PackageReference Include="AsyncIO" Version="0.1.69" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.7" />
+    <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" Condition="'$(TargetFramework)' == 'net48'" />
+    <PackageReference Include="NaCl.Net" Version="0.1.13" />
+    <PackageReference Include="NetMQ" Version="4.0.4" />
+  </ItemGroup>
+
+  <!-- Provided by Magnetar -->
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" ExcludeAssets="runtime" />
+    <PackageReference Include="NLog" Version="6.0.3" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="PluginSdk" HintPath="$(PluginSdkDll)" Private="false" />
+  </ItemGroup>
+
+  <!-- Provided by the dedicated server -->
+  <ItemGroup>
+    <Reference Include="HavokWrapper" HintPath="$(DS64)/HavokWrapper.dll" Private="false" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(DS64)/Microsoft.CodeAnalysis.dll" Private="false" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(DS64)/Microsoft.CodeAnalysis.CSharp.dll" Private="false" />
+    <Reference Include="ProtoBuf.Net" HintPath="$(DS64)/ProtoBuf.Net.dll" Private="false" />
+    <Reference Include="ProtoBuf.Net.Core" HintPath="$(DS64)/ProtoBuf.Net.Core.dll" Private="false" />
+    <Reference Include="Sandbox.Common" HintPath="$(DS64)/Sandbox.Common.dll" Private="false" />
+    <Reference Include="Sandbox.Game" HintPath="$(DS64)/Sandbox.Game.dll" Private="false" />
+    <Reference Include="Sandbox.Graphics" HintPath="$(DS64)/Sandbox.Graphics.dll" Private="false" />
+    <Reference Include="SpaceEngineers.Game" HintPath="$(DS64)/SpaceEngineers.Game.dll" Private="false" />
+    <Reference Include="SpaceEngineers.ObjectBuilders" HintPath="$(DS64)/SpaceEngineers.ObjectBuilders.dll" Private="false" />
+    <Reference Include="Steamworks.NET" HintPath="$(DS64)/Steamworks.NET.dll" Private="false" />
+    <Reference Include="VRage" HintPath="$(DS64)/VRage.dll" Private="false" />
+    <Reference Include="VRage.Game" HintPath="$(DS64)/VRage.Game.dll" Private="false" />
+    <Reference Include="VRage.Library" HintPath="$(DS64)/VRage.Library.dll" Private="false" />
+    <Reference Include="VRage.Math" HintPath="$(DS64)/VRage.Math.dll" Private="false" />
+    <Reference Include="VRage.Network" HintPath="$(DS64)/VRage.Network.dll" Private="false" Condition="Exists('$(DS64)/VRage.Network.dll')" />
+    <Reference Include="VRage.Steam" HintPath="$(DS64)/VRage.Steam.dll" Private="false" />
+    <Reference Include="System.Collections.Immutable" HintPath="$(DS64)/System.Collections.Immutable.dll" Private="false" Condition="'$(TargetFramework)' == 'net48'" />
+  </ItemGroup>
+
+  <!-- NexusRelease/Magnetar/<framework>/NgPlugin.Magnetar is ready to copy into Magnetar's Local folder -->
+  <Target Name="StageRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' And '$(TargetFramework)' != ''">
+    <PropertyGroup>
+      <StageDir>$(MSBuildThisFileDirectory)../NexusRelease/Magnetar/$(TargetFramework)/NgPlugin.Magnetar</StageDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <StageFile Include="$(OutDir)**/*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(StageDir)" />
+    <Copy SourceFiles="@(StageFile)" DestinationFolder="$(StageDir)/%(RecursiveDir)" />
+  </Target>
+
+</Project>

@@ -72,6 +72,7 @@
     <Compile Include="Commands\WarpCommands.cs" />
     <Compile Include="Config\ClusterAPI.cs" />
     <Compile Include="Config\ControllerConfig.cs" />
+    <Compile Include="Config\ControllerConfig.Torch.cs" />
     <Compile Include="Config\GateAPI.cs" />
     <Compile Include="Config\ServerAPI.cs" />
     <Compile Include="Config\SpawnPadAPI.cs" />
@@ -109,6 +110,7 @@
     <Compile Include="Commands\IngameCommands.cs" />
     <Compile Include="SyncComponents\Chat\ChatSync.cs" />
     <Compile Include="SyncComponents\Chat\CommandSync.cs" />
+    <Compile Include="SyncComponents\Chat\CommandSync.Torch.cs" />
     <Compile Include="SyncComponents\Gameplay\EconSync.cs" />
     <Compile Include="SyncComponents\Factions\FactionSync.cs" />
     <Compile Include="BoundarySystem\GateSync.cs" />
